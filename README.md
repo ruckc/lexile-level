@@ -23,7 +23,9 @@ This project:
    mention of its Lexile measure we found (`mentions`: value, URL, site, whether it's an adapted edition).
    `scripts/consensus.cjs` sets the training label to the median of the largest cluster of agreeing (±50L),
    non-adapted mentions; books without at least two agreeing mentions are not used for training.
-3. Fits a ridge regression over a searched subset of text features (sentence length, word frequency, word length…) and reports leave-one-out error → `src/lib/lexile/model.json`.
+3. Scores each 125-word slice as a linear function of its features (log sentence length, mean word frequency,
+   long-word share), then takes the text measure as the ability with 75% expected comprehension across slices
+   (Rasch model). Coefficients are fitted through that step (Levenberg–Marquardt) and leave-one-out error is reported → `src/lib/lexile/model.json`.
 
 Improving accuracy is mostly about **more labeled books** — PRs adding entries to `corpus/books.json`
 (Gutenberg ID + publicly reported Lexile), especially early-reader and very advanced texts, are welcome.

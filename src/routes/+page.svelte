@@ -83,10 +83,12 @@
 				<Stack gap={2}>
 					<Heading level={2}>How it works</Heading>
 					<Text>
-						Lexile-style measures combine sentence length (syntax) and word frequency (semantics) over
-						roughly 125-word slices. We use the open <code>wordfreq</code> dataset for word frequency and fit
-						a linear regression to {model.trainedOn} public-domain books; leave-one-out error is
-						about {model.rmse} L.
+						The text is cut into roughly 125-word slices. Each slice gets a difficulty from its sentence
+						length (syntax) and how common its words are (semantics, from the open <code>wordfreq</code>
+						dataset). The text's measure is the reader level that would comprehend about 75% of the slices
+						(a Rasch model, as the Lexile framework describes). Coefficients are fitted to
+						{model.trainedOn} public-domain books using consensus Lexile values cited around the web;
+						on books held out of training the typical error is about {model.rmse}L.
 					</Text>
 					<Text>
 						Source code: <Link href="https://github.com/ruckc/lexile-level">github.com/ruckc/lexile-level</Link>

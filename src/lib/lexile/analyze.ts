@@ -1,16 +1,33 @@
 /**
- * Independent text-complexity measure modelled on the two published
- * dimensions of the Lexile framework: semantic difficulty (word frequency)
- * and syntactic complexity (sentence length). Coefficients are fitted
- * against public-domain books with publicly reported Lexile measures.
+ * Independent text-complexity measure modelled on the published design of the
+ * Lexile framework:
+ *  1. the text is cut into ~125-word slices (ending on sentence boundaries);
+ *  2. each slice gets a difficulty from syntactic (log mean sentence length) and
+ *     semantic (word frequency) features;
+ *  3. the text measure is the reader ability at which the expected comprehension
+ *     across all slices is 75% (a Rasch model), solved numerically.
+ * Coefficients are fitted against public-domain books with publicly cited Lexile measures.
  */
 
 export type WordFreq = Record<string, number>;
 
+/** Per-slice features; a slice's difficulty is linear in these. */
+export const SLICE_FEATURES = [
+	'logSentenceLength',
+	'meanZipf',
+	'rareWordShare',
+	'meanWordLength',
+	'longWordShare'
+] as const;
+export type SliceFeature = (typeof SLICE_FEATURES)[number];
+export type SliceVector = Record<SliceFeature, number>;
+
 export interface Model {
 	intercept: number;
-	/** feature name -> coefficient (features are keys of Features) */
-	weights: Record<string, number>;
+	/** slice feature name -> coefficient (Lexile units) */
+	weights: Partial<Record<SliceFeature, number>>;
+	/** Lexile units per logit in the Rasch comprehension model */
+	scale: number;
 	trainedOn: number;
 	rmse: number;
 }
@@ -20,14 +37,9 @@ export interface Features {
 	sentences: number;
 	slices: number;
 	meanSentenceLength: number;
-	logMeanSentenceLength: number;
 	meanZipf: number;
 	rareWordShare: number;
-	meanWordLength: number;
-	longWordShare: number;
-	sdLogSentenceLength: number;
-	meanZipfSq: number;
-	lmslXzipf: number;
+	sliceVectors: SliceVector[];
 }
 
 const ABBREV = /\b(Mr|Mrs|Ms|Dr|St|Jr|Sr|Prof|Capt|Col|Gen|Lt|Mt|vs|etc|e\.g|i\.e|No)\.\s/g;
@@ -82,54 +94,80 @@ export function extractFeatures(text: string, freq: WordFreq): Features {
 	}
 	if (cur.length && (n >= SLICE_WORDS / 3 || slices.length === 0)) slices.push(cur);
 
-	let lmsl = 0;
-	let mz = 0;
-	let rare = 0;
 	let words = 0;
-	let chars = 0;
-	let long = 0;
-	let lmslSq = 0;
-	let cross = 0;
-	let mzSq = 0;
-	for (const slice of slices) {
+	let zsum = 0;
+	let rare = 0;
+	const sliceVectors: SliceVector[] = slices.map((slice) => {
 		const w = slice.flat();
-		const l = Math.log(w.length / slice.length);
-		lmsl += l;
-		lmslSq += l * l;
 		let z = 0;
+		let r = 0;
+		let chars = 0;
+		let long = 0;
 		for (const word of w) {
 			const f = zipf(word, freq);
 			z += f;
-			if (f < 3) rare++;
+			if (f < 3) r++;
 			chars += word.length;
 			if (word.length >= 7) long++;
 		}
-		mz += z / w.length;
-		mzSq += (z / w.length) ** 2;
-		cross += l * (z / w.length);
 		words += w.length;
-	}
-	const k = Math.max(slices.length, 1);
+		zsum += z;
+		rare += r;
+		return {
+			logSentenceLength: Math.log(w.length / slice.length),
+			meanZipf: z / w.length,
+			rareWordShare: r / w.length,
+			meanWordLength: chars / w.length,
+			longWordShare: long / w.length
+		};
+	});
 	return {
 		words,
 		sentences: sentences.length,
 		slices: slices.length,
 		meanSentenceLength: words / Math.max(sentences.length, 1),
-		logMeanSentenceLength: lmsl / k,
-		meanZipf: mz / k,
+		meanZipf: words ? zsum / words : 0,
 		rareWordShare: words ? rare / words : 0,
-		meanWordLength: words ? chars / words : 0,
-		longWordShare: words ? long / words : 0,
-		sdLogSentenceLength: Math.sqrt(Math.max(lmslSq / k - (lmsl / k) ** 2, 0)),
-		meanZipfSq: mzSq / k,
-		lmslXzipf: cross / k
+		sliceVectors
 	};
 }
 
+export function sliceDifficulty(v: SliceVector, m: Pick<Model, 'intercept' | 'weights'>): number {
+	let d = m.intercept;
+	for (const [k, w] of Object.entries(m.weights)) d += (w as number) * v[k as SliceFeature];
+	return d;
+}
+
+const LN3 = Math.log(3); // offset so that P = 0.75 when ability == difficulty
+
+/**
+ * Solves for ability θ with mean_i P(θ, d_i) = 0.75, where
+ * P = 1 / (1 + exp(-((θ - d_i) / scale + ln 3))). Returns θ and the slice
+ * weights p(1-p) (used for gradients during training).
+ */
+export function raschMeasure(d: number[], scale: number): { theta: number; info: number[] } {
+	if (d.length === 0) return { theta: 0, info: [] };
+	let theta = d.reduce((a, b) => a + b, 0) / d.length;
+	let info: number[] = [];
+	for (let it = 0; it < 50; it++) {
+		let f = -0.75;
+		let df = 0;
+		info = d.map((di) => {
+			const p = 1 / (1 + Math.exp(-((theta - di) / scale + LN3)));
+			f += p / d.length;
+			const q = p * (1 - p);
+			df += q / scale / d.length;
+			return q;
+		});
+		const step = f / df;
+		theta -= step;
+		if (Math.abs(step) < 1e-6) break;
+	}
+	return { theta, info };
+}
+
 export function predict(f: Features, m: Model): number {
-	let y = m.intercept;
-	for (const [k, w] of Object.entries(m.weights)) y += w * (f[k as keyof Features] as number);
-	return y;
+	return raschMeasure(f.sliceVectors.map((v) => sliceDifficulty(v, m)), m.scale).theta;
 }
 
 /** Rounds like published measures (nearest 10L) and formats BR for beginning readers. */

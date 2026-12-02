@@ -1,15 +1,28 @@
 // Fits the model on corpus/books.json + corpus/texts/*.txt and writes src/lib/lexile/model.json.
-// Searches feature subsets and picks the one with the lowest leave-one-out (LOO) error.
+//
+// Slice difficulty d = b0 + Σ b_j x_j (per 125-word slice); a book's measure θ solves
+// mean_i P(θ - d_i) = 0.75 (Rasch). Coefficients are fitted by Levenberg–Marquardt on
+// squared error of θ vs. the consensus labels, using the exact gradient
+//   ∂θ/∂b_j = Σ_i q_i x_ij / Σ_i q_i,   q_i = p_i (1 - p_i).
+// Feature subsets and the Rasch scale are chosen by leave-one-out (LOO) error.
 // Run: npm run train
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
-import { extractFeatures, predict, type Features, type Model } from '../src/lib/lexile/analyze.ts';
+import {
+	extractFeatures,
+	predict,
+	raschMeasure,
+	SLICE_FEATURES,
+	type Features,
+	type Model,
+	type SliceFeature
+} from '../src/lib/lexile/analyze.ts';
 
 const freq = JSON.parse(readFileSync('src/lib/lexile/wordfreq.json', 'utf8'));
-const books: { id: number; title: string; lexile: number }[] = JSON.parse(
+const books: { id: number; title: string; lexile: number | null }[] = JSON.parse(
 	readFileSync('corpus/books.json', 'utf8')
 );
 
-export function stripGutenberg(t: string): string {
+function stripGutenberg(t: string): string {
 	const s = t.search(/\*\*\* ?START OF (THE|THIS) PROJECT GUTENBERG[^\n]*\n/i);
 	const e = t.search(/\*\*\* ?END OF (THE|THIS) PROJECT GUTENBERG/i);
 	let body = t.slice(s >= 0 ? t.indexOf('\n', s) : 0, e >= 0 ? e : undefined);
@@ -28,25 +41,25 @@ export function stripGutenberg(t: string): string {
 		.join('\n\n');
 }
 
-const CANDIDATES: (keyof Features)[] = [
-	'logMeanSentenceLength',
-	'meanZipf',
-	'rareWordShare',
-	'meanWordLength',
-	'longWordShare',
-	'sdLogSentenceLength',
-	'meanZipfSq',
-	'lmslXzipf'
-];
-
-type Row = { title: string; lexile: number; f: Features };
-const rows: Row[] = books
+type Row = { title: string; lexile: number; f: Features; X: number[][] };
+const all = books
 	.filter((b) => b.lexile != null && existsSync(`corpus/texts/${b.id}.txt`))
 	.map((b) => ({
 		title: b.title,
-		lexile: b.lexile,
+		lexile: b.lexile as number,
 		f: extractFeatures(stripGutenberg(readFileSync(`corpus/texts/${b.id}.txt`, 'utf8')), freq)
 	}));
+
+// Standardize slice features over the whole corpus for numerical conditioning.
+const allSlices = all.flatMap((r) => r.f.sliceVectors);
+const MU = SLICE_FEATURES.map((k) => allSlices.reduce((s, v) => s + v[k], 0) / allSlices.length);
+const SD = SLICE_FEATURES.map(
+	(k, i) => Math.sqrt(allSlices.reduce((s, v) => s + (v[k] - MU[i]) ** 2, 0) / allSlices.length) || 1
+);
+const rows: Row[] = all.map((r) => ({
+	...r,
+	X: r.f.sliceVectors.map((v) => SLICE_FEATURES.map((k, i) => (v[k] - MU[i]) / SD[i]))
+}));
 
 function solve(A: number[][], b: number[]): number[] {
 	const n = b.length;
@@ -72,49 +85,103 @@ function solve(A: number[][], b: number[]): number[] {
 	return w;
 }
 
-/** Ridge regression on standardized features; returns weights in raw units. */
-function fit(data: Row[], feats: (keyof Features)[], lambda: number): Model {
-	const mu = feats.map((k) => data.reduce((s, r) => s + r.f[k], 0) / data.length);
-	const sd = feats.map((k, i) => Math.sqrt(data.reduce((s, r) => s + (r.f[k] - mu[i]) ** 2, 0) / data.length) || 1);
-	const ym = data.reduce((s, r) => s + r.lexile, 0) / data.length;
-	const X = data.map((r) => feats.map((k, i) => (r.f[k] - mu[i]) / sd[i]));
-	const y = data.map((r) => r.lexile - ym);
-	const p = feats.length;
-	const A = [...Array(p)].map((_, i) => [...Array(p)].map((_, j) => X.reduce((s, x) => s + x[i] * x[j], 0) + (i === j ? lambda : 0)));
-	const b = [...Array(p)].map((_, i) => X.reduce((s, x, k) => s + x[i] * y[k], 0));
-	const w = solve(A, b);
-	const weights: Record<string, number> = {};
-	let intercept = ym;
-	feats.forEach((k, i) => {
-		weights[k] = w[i] / sd[i];
-		intercept -= (w[i] * mu[i]) / sd[i];
-	});
-	return { intercept, weights, trainedOn: data.length, rmse: 0 };
+/** θ and ∂θ/∂β for one book; β = [b0, b_j for selected (standardized) features]. */
+function evalBook(r: Row, cols: number[], beta: number[], scale: number) {
+	const d = r.X.map((x) => cols.reduce((s, c, j) => s + beta[j + 1] * x[c], beta[0]));
+	const { theta, info } = raschMeasure(d, scale);
+	const qs = info.reduce((a, b) => a + b, 0) || 1;
+	const grad = [1, ...cols.map((c) => r.X.reduce((s, x, i) => s + info[i] * x[c], 0) / qs)];
+	return { theta, grad };
 }
 
-function loo(feats: (keyof Features)[], lambda: number) {
-	const preds = rows.map((r) => predict(r.f, fit(rows.filter((x) => x !== r), feats, lambda)));
+function fit(data: Row[], cols: number[], scale: number, lambda: number): number[] {
+	const p = cols.length + 1;
+	let beta = [data.reduce((s, r) => s + r.lexile, 0) / data.length, ...cols.map(() => 0)];
+	let mu = 1;
+	const loss = (b: number[]) =>
+		data.reduce((s, r) => s + (evalBook(r, cols, b, scale).theta - r.lexile) ** 2, 0) +
+		lambda * b.slice(1).reduce((s, x) => s + x * x, 0);
+	let cur = loss(beta);
+	for (let it = 0; it < 60; it++) {
+		const JtJ = [...Array(p)].map(() => new Array(p).fill(0));
+		const Jtr = new Array(p).fill(0);
+		for (const r of data) {
+			const { theta, grad } = evalBook(r, cols, beta, scale);
+			const res = r.lexile - theta;
+			for (let i = 0; i < p; i++) {
+				Jtr[i] += grad[i] * res;
+				for (let j = 0; j < p; j++) JtJ[i][j] += grad[i] * grad[j];
+			}
+		}
+		for (let i = 1; i < p; i++) {
+			JtJ[i][i] += lambda;
+			Jtr[i] -= lambda * beta[i];
+		}
+		let improved = false;
+		for (let tries = 0; tries < 10; tries++) {
+			const A = JtJ.map((row, i) => row.map((v, j) => v + (i === j ? mu * (row[i] || 1) : 0)));
+			const step = solve(A, Jtr);
+			const next = beta.map((b, i) => b + step[i]);
+			const l = loss(next);
+			if (l < cur) {
+				const done = (cur - l) / cur < 1e-7;
+				beta = next;
+				cur = l;
+				mu = Math.max(mu / 3, 1e-6);
+				improved = !done;
+				break;
+			}
+			mu *= 4;
+		}
+		if (!improved) break;
+	}
+	return beta;
+}
+
+/** Converts standardized coefficients to a Model over raw slice features. */
+function toModel(cols: number[], beta: number[], scale: number, n: number, rmse: number): Model {
+	const weights: Partial<Record<SliceFeature, number>> = {};
+	let intercept = beta[0];
+	cols.forEach((c, j) => {
+		weights[SLICE_FEATURES[c]] = beta[j + 1] / SD[c];
+		intercept -= (beta[j + 1] * MU[c]) / SD[c];
+	});
+	return { intercept, weights, scale, trainedOn: n, rmse };
+}
+
+function loo(cols: number[], scale: number, lambda: number) {
+	const preds = rows.map((r) => {
+		const beta = fit(rows.filter((x) => x !== r), cols, scale, lambda);
+		return evalBook(r, cols, beta, scale).theta;
+	});
 	const rmse = Math.sqrt(preds.reduce((s, p, i) => s + (p - rows[i].lexile) ** 2, 0) / rows.length);
 	return { rmse, preds };
 }
 
-let best = { rmse: Infinity, feats: [] as (keyof Features)[], lambda: 0, preds: [] as number[] };
-for (let mask = 1; mask < 1 << CANDIDATES.length; mask++) {
-	const feats = CANDIDATES.filter((_, i) => mask & (1 << i));
-	if (feats.length > 4) continue; // keep the model small relative to the corpus
-	for (const lambda of [0, 0.5, 1, 2, 5]) {
-		const r = loo(feats, lambda);
-		if (r.rmse < best.rmse) best = { ...r, feats, lambda };
+let best = { rmse: Infinity, cols: [] as number[], scale: 0, lambda: 0, preds: [] as number[] };
+for (let mask = 1; mask < 1 << SLICE_FEATURES.length; mask++) {
+	const cols = SLICE_FEATURES.map((_, i) => i).filter((i) => mask & (1 << i));
+	if (cols.length > 3) continue;
+	for (const scale of [90, 180, 360]) {
+		for (const lambda of [0, 2]) {
+			const r = loo(cols, scale, lambda);
+			if (r.rmse < best.rmse) best = { ...r, cols, scale, lambda };
+		}
 	}
+	process.stderr.write('.');
 }
+process.stderr.write('\n');
 
 rows.forEach((r, i) => {
 	const d = best.preds[i] - r.lexile;
 	console.log(`${r.title.padEnd(48)} actual ${String(r.lexile).padStart(4)}  loo ${String(Math.round(best.preds[i])).padStart(4)}  err ${Math.round(d)}`);
 });
-const model: Model = { ...fit(rows, best.feats, best.lambda), rmse: Math.round(best.rmse) };
+const beta = fit(rows, best.cols, best.scale, best.lambda);
+const model = toModel(best.cols, beta, best.scale, rows.length, Math.round(best.rmse));
 const within30 = best.preds.filter((p, i) => Math.abs(p - rows[i].lexile) <= 30).length;
-console.log(`features ${best.feats.join(', ')}  lambda ${best.lambda}  LOO RMSE ${best.rmse.toFixed(1)}  within ±30: ${within30}/${rows.length}`);
-const insample = rows.map((r) => predict(r.f, model) - r.lexile);
-console.log(`in-sample RMSE ${Math.sqrt(insample.reduce((s, d) => s + d * d, 0) / rows.length).toFixed(1)}`);
+console.log(
+	`features ${best.cols.map((c) => SLICE_FEATURES[c]).join(', ')}  scale ${best.scale}  lambda ${best.lambda}  LOO RMSE ${best.rmse.toFixed(1)}  within ±30: ${within30}/${rows.length}`
+);
+const ins = rows.map((r) => predict(r.f, model) - r.lexile);
+console.log(`in-sample RMSE ${Math.sqrt(ins.reduce((s, d) => s + d * d, 0) / rows.length).toFixed(1)}`);
 writeFileSync('src/lib/lexile/model.json', JSON.stringify(model, null, '\t') + '\n');
