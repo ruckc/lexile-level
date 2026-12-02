@@ -1,36 +1,905 @@
 [
- {"id":11,"title":"Alice's Adventures in Wonderland","lexile":980},
- {"id":74,"title":"The Adventures of Tom Sawyer","lexile":950},
- {"id":76,"title":"Adventures of Huckleberry Finn","lexile":990},
- {"id":120,"title":"Treasure Island","lexile":1070},
- {"id":16,"title":"Peter Pan","lexile":920},
- {"id":113,"title":"The Secret Garden","lexile":970},
- {"id":271,"title":"Black Beauty","lexile":1010},
- {"id":514,"title":"Little Women","lexile":1300},
- {"id":1342,"title":"Pride and Prejudice","lexile":1100},
- {"id":84,"title":"Frankenstein","lexile":1170},
- {"id":215,"title":"The Call of the Wild","lexile":1120},
- {"id":55,"title":"The Wonderful Wizard of Oz","lexile":1000},
- {"id":236,"title":"The Jungle Book","lexile":1080},
- {"id":45,"title":"Anne of Green Gables","lexile":990},
- {"id":46,"title":"A Christmas Carol","lexile":900},
- {"id":43,"title":"Strange Case of Dr Jekyll and Mr Hyde","lexile":1060},
- {"id":345,"title":"Dracula","lexile":1050},
- {"id":36,"title":"The War of the Worlds","lexile":1170},
- {"id":35,"title":"The Time Machine","lexile":1170},
- {"id":289,"title":"The Wind in the Willows","lexile":1140},
- {"id":910,"title":"White Fang","lexile":970},
- {"id":2701,"title":"Moby Dick","lexile":1200},
- {"id":14838,"title":"The Tale of Peter Rabbit","lexile":660},
- {"id":1400,"title":"Great Expectations","lexile":1100},
- {"id":1260,"title":"Jane Eyre","lexile":890},
- {"id":33,"title":"The Scarlet Letter","lexile":1340},
- {"id":829,"title":"Gulliver's Travels","lexile":1330},
- {"id":73,"title":"The Red Badge of Courage","lexile":900},
- {"id":2852,"title":"The Hound of the Baskervilles","lexile":1090},
- {"id":11757,"title":"The Velveteen Rabbit","lexile":820},
- {"id":768,"title":"Wuthering Heights","lexile":880},
- {"id":64317,"title":"The Great Gatsby","lexile":1070},
- {"id":5200,"title":"Metamorphosis","lexile":1010},
- {"id":23,"title":"Narrative of the Life of Frederick Douglass","lexile":1080}
+ {
+  "id": 11,
+  "title": "Alice's Adventures in Wonderland",
+  "lexile": 880,
+  "sources": [
+   {
+    "lexile": 880,
+    "url": "https://BookConnections.org/tb.cgi?tid=152",
+    "note": "Lists 880L with 26,435 words; original 1865 text. From search summary, page not opened."
+   },
+   {
+    "lexile": 880,
+    "url": "https://discovery.roundrocktexas.gov/OverDrive/887dbac0-916a-444d-9b0a-19a8a6189269/Home",
+    "note": "Round Rock library record reports 880L. From search summary, page not opened."
+   },
+   {
+    "lexile": 860,
+    "url": "https://www.simonandschuster.com/books/Alices-Adventures-in-Wonderland/Lewis-Carroll/Aladdin-Classics/9780689833755",
+    "note": "Scholastic 860L per summary; record-level URL not confirmed (candidate only)."
+   }
+  ]
+ },
+ {
+  "id": 74,
+  "title": "The Adventures of Tom Sawyer",
+  "lexile": 950,
+  "sources": [
+   {
+    "lexile": 950,
+    "url": "https://readinglist.school/book/the-adventures-of-tom-sawyer",
+    "note": "Reading-list site citing MetaMetrics Lexile Hub; also several library catalog records (1985 Reader's Digest, 1931 Winston, 1903 Harper editions) show 950L"
+   },
+   {
+    "lexile": 970,
+    "url": "https://wasecalesueur.tdslib.org/Record/13042",
+    "note": "Saddleback simplified eBook edition (not the original text); catalog record cited in search summary, exact record mapping unverified"
+   },
+   {
+    "lexile": 450,
+    "url": "https://library.teachingbooks.net/tb.cgi?a=1&tid=97",
+    "note": "TeachingBooks listing; likely an adapted or differently measured version, outlier"
+   }
+  ]
+ },
+ {
+  "id": 76,
+  "title": "Adventures of Huckleberry Finn",
+  "lexile": 990,
+  "sources": [
+   {
+    "lexile": 990,
+    "url": "https://wasecalesueur.tdslib.org/Record/25400",
+    "note": "Library catalog record (Dover edition) listing 990L"
+   },
+   {
+    "lexile": 990,
+    "url": "https://wasecalesueur.tdslib.org/Record/59194",
+    "note": "Library catalog record (Penguin edition) listing 990L"
+   },
+   {
+    "lexile": 980,
+    "url": "https://catalog.eulesstx.gov/Record/37643",
+    "note": "University catalog record listing 980L"
+   },
+   {
+    "lexile": 980,
+    "url": "https://www.readinglist.school/book/the-adventures-of-huckleberry-finn",
+    "note": "Reading-level site citing 980L, attributed to MetaMetrics"
+   },
+   {
+    "lexile": 650,
+    "url": "https://school.teachingbooks.net/tb.cgi?a=1&tid=90",
+    "note": "TeachingBooks listing 650L"
+   },
+   {
+    "lexile": 720,
+    "url": "https://gps.swanlibraries.net/Axis360/0018450454",
+    "note": "Boundless ebook edition listing 720L"
+   },
+   {
+    "lexile": 590,
+    "url": "https://bookshare.org/browse/book/4458609",
+    "note": "Classic Adventures edition, likely adapted text"
+   }
+  ]
+ },
+ {
+  "id": 120,
+  "title": "Treasure Island",
+  "lexile": 1070,
+  "sources": [
+   {
+    "lexile": 1070,
+    "url": "https://wasecalesueur.tdslib.org/Record/289493",
+    "note": "1070L reported across several catalog records (Usborne 2014, Grosset & Dunlap 1947, Viking 1996). Record-level URL is a candidate, not confirmed."
+   },
+   {
+    "lexile": 980,
+    "url": "https://ohdbks.overdrive.com/media/1817026",
+    "note": "Word Cloud Classics edition 980L per OverDrive summary. Record-level URL is a candidate, not confirmed."
+   },
+   {
+    "lexile": 850,
+    "url": "https://catalog.pcpls.org/Record/19556890",
+    "note": "Rand McNally / Scholastic star edition 850L per library summary. Record-level URL is a candidate, not confirmed."
+   },
+   {
+    "lexile": 970,
+    "url": "https://library.teachingbooks.net/tb.cgi?tid=6925",
+    "note": "HL 970L per HL-coded editions. Record-level URL is a candidate, not confirmed."
+   }
+  ]
+ },
+ {
+  "id": 16,
+  "title": "Peter Pan",
+  "lexile": 920,
+  "sources": [
+   {
+    "lexile": 920,
+    "url": "https://eps.swanlibraries.net/Record/a1316115",
+    "note": "Library catalog record for a 2004 Penguin edition"
+   },
+   {
+    "lexile": 920,
+    "url": "https://fps.swanlibraries.net/Record/a2628028",
+    "note": "Library catalog record for a 2010 Puffin edition"
+   },
+   {
+    "lexile": 920,
+    "url": "https://gvd.swanlibraries.net/Record/a3112324",
+    "note": "Library catalog record for a 2021 HarperCollins edition"
+   },
+   {
+    "lexile": 920,
+    "url": "https://dgs.swanlibraries.net/Record/a1741784",
+    "note": "2003 Henry Holt centennial edition record; the same record also lists 980L and 490L under target audience"
+   },
+   {
+    "lexile": 980,
+    "url": "https://www.rif.org/literacy-central/book/peter-pan",
+    "note": "Scholastic edition"
+   },
+   {
+    "lexile": 750,
+    "url": "https://lib.teachingbooks.net/tb.cgi?tid=8524",
+    "note": "TeachingBooks entry for the 1904 text"
+   }
+  ]
+ },
+ {
+  "id": 113,
+  "title": "The Secret Garden",
+  "lexile": 970,
+  "sources": [
+   {
+    "lexile": 970,
+    "url": "https://www.simonandschuster.com/books/The-Secret-Garden/Frances-Hodgson-Burnett/Aladdin-Classics/9780689831416",
+    "note": "Simon & Schuster Aladdin edition, Lexile 970L"
+   },
+   {
+    "lexile": 970,
+    "url": "https://catalog.wake.gov//Record/421896",
+    "note": "Wake County Library record (Tasha Tudor edition), 970L"
+   },
+   {
+    "lexile": 950,
+    "url": "https://library.teachingbooks.net/tb.cgi?tid=6025",
+    "note": "TeachingBooks listing 950L; a 1999 Scholastic edition record also shows 950L"
+   }
+  ]
+ },
+ {
+  "id": 271,
+  "title": "Black Beauty",
+  "lexile": 1020,
+  "sources": [
+   {
+    "lexile": 1020,
+    "url": "https://library.teachingbooks.net/tb.cgi?tid=846",
+    "note": "TeachingBooks lists Lexile Level 1020L for the full novel."
+   },
+   {
+    "lexile": 1020,
+    "url": "https://www.powells.com/book/black-beauty-9781626862579/74-0",
+    "note": "Powell's gives 1020L for the Word Cloud Classics edition."
+   },
+   {
+    "lexile": 1010,
+    "url": "https://www.rif.org/literacy-central/book/black-beauty",
+    "note": "Jarrold Group edition 1010L per RIF listing."
+   },
+   {
+    "lexile": 810,
+    "url": "https://www.isbe.net/Documents/lexile.pdf",
+    "note": "Scholastic editions 810L per summary; URL is a candidate only and not confirmed to show this value."
+   }
+  ]
+ },
+ {
+  "id": 514,
+  "title": "Little Women",
+  "lexile": 1300,
+  "sources": [
+   {
+    "lexile": 1300,
+    "url": "https://school.teachingbooks.net/tb.cgi?tid=4097",
+    "note": "TeachingBooks; word count about 183,800"
+   },
+   {
+    "lexile": 1300,
+    "url": "https://mlc.tdslib.org/Record/205228",
+    "note": "Library catalog record, 2008 Puffin edition"
+   },
+   {
+    "lexile": 1300,
+    "url": "https://pls.overdrive.com/media/1270124",
+    "note": "OverDrive listing"
+   }
+  ]
+ },
+ {
+  "id": 1342,
+  "title": "Pride and Prejudice",
+  "lexile": 1100,
+  "sources": [
+   {
+    "lexile": 1100,
+    "url": "https://readinglist.school/book/pride-and-prejudice",
+    "note": "Reading-list site citing 1100L, attributed to MetaMetrics Lexile Hub"
+   },
+   {
+    "lexile": 1100,
+    "url": "https://www.atlantapublicschools.us/cms/lib/GA01000924/Centricity/Domain/319/Georgia Lexile Map_8.5x11.pdf",
+    "note": "Georgia Lexile map PDF listing 1100L (seen in search summary, not opened)"
+   },
+   {
+    "lexile": 1070,
+    "url": "https://catalog.carnegiestout.org/GroupedWork/b136eb5d-5be0-78f3-c3a6-0eab9eab0cb6-eng",
+    "note": "Carnegie Stout library record, edition-specific value (1070L/1090L/1190L across editions per search summary)"
+   }
+  ]
+ },
+ {
+  "id": 84,
+  "title": "Frankenstein",
+  "lexile": 1170,
+  "sources": [
+   {
+    "lexile": 1170,
+    "url": "https://wasecalesueur.tdslib.org/Record/5733",
+    "note": "1170L on library records for 1973 and 1921 Dent editions; MetaMetrics cited. Record-level URL is a candidate, not confirmed."
+   },
+   {
+    "lexile": 1260,
+    "url": "https://curriculum.eleducation.org/node/3114",
+    "note": "Dover edition 1260L per EL Education curriculum page."
+   },
+   {
+    "lexile": 1040,
+    "url": "https://blackwells.co.uk/bookshop/product/Frankenstein-Dyslexia-Friendly-Edition-by-Mary-Wollstonecraft-Shelley/9798681527640",
+    "note": "Dyslexia-friendly edition 1040L per summary; URL is a candidate only."
+   },
+   {
+    "lexile": 810,
+    "url": "https://lib.teachingbooks.net/tb.cgi?tid=2472",
+    "note": "TeachingBooks gives 810L for the novel (word count 75,380). From search summary, page not opened."
+   },
+   {
+    "lexile": 630,
+    "url": "https://www.readinglist.school/book/frankenstein",
+    "note": "Penguin 1818 text edition 630L (ISBN 9780143131847) per summary; URL is a candidate only."
+   }
+  ]
+ },
+ {
+  "id": 215,
+  "title": "The Call of the Wild",
+  "lexile": 1120,
+  "sources": [
+   {
+    "lexile": 1120,
+    "url": "https://www.readinglist.school/book/the-call-of-the-wild",
+    "note": "Reading-list site citing MetaMetrics; also library catalog records for 1963 Macmillan and 1996 Viking editions"
+   },
+   {
+    "lexile": 790,
+    "url": "https://teachersdiscovery.com/products/the-call-of-the-wild-paperback-book-790l",
+    "note": "Teacher's Discovery paperback (possibly abridged or adapted)"
+   },
+   {
+    "lexile": 820,
+    "url": "https://wasecalesueur.tdslib.org/Record/220087",
+    "note": "2009 Oxford University Press edition record per search summary; mapping to record unverified"
+   },
+   {
+    "lexile": 640,
+    "url": "https://cdn.teachingbooks.net/tb.cgi?tid=1144",
+    "note": "TeachingBooks listing"
+   }
+  ]
+ },
+ {
+  "id": 55,
+  "title": "The Wonderful Wizard of Oz",
+  "lexile": 1030,
+  "sources": [
+   {
+    "lexile": 1030,
+    "url": "https://www.rif.org/literacy-central/book/wonderful-wizard-oz",
+    "note": "Reading Is Fundamental Literacy Central, Lexile 1030 for the Dover edition"
+   },
+   {
+    "lexile": 1030,
+    "url": "https://blackgold.org/Hoopla/12040438",
+    "note": "Hoopla eBook record listing 1030L"
+   },
+   {
+    "lexile": 1000,
+    "url": "https://ffl.kohavt.org/GroupedWork/aeebc51a-9af3-044d-4b22-8fe89ca1fe17-eng/Series",
+    "note": "Library series page listing 1000L"
+   }
+  ]
+ },
+ {
+  "id": 236,
+  "title": "The Jungle Book",
+  "lexile": 1100,
+  "sources": [
+   {
+    "lexile": 1100,
+    "url": "https://www.teachingbooks.net/discover.cgi?id=9496",
+    "note": "1100L across several editions (Vintage 2012, Puffin 2015, Grosset & Dunlap 1995) and an OverDrive listing. Record-level URL is a candidate, not confirmed."
+   },
+   {
+    "lexile": 1140,
+    "url": "https://blackgold.org/Hoopla/11664272",
+    "note": "Accelerated Reader / Hoopla eBook edition 1140L per summary; URL is a candidate only."
+   },
+   {
+    "lexile": 1080,
+    "url": "https://www.rif.org/literacy-central/book/jungle-book",
+    "note": "Macmillan edition 1080L per RIF listing (summary)."
+   },
+   {
+    "lexile": 720,
+    "url": "https://wasecalesueur.tdslib.org/Record/19767",
+    "note": "Wordsworth 1993 and Sterling 2012 editions 720L. Record-level URL is a candidate, not confirmed."
+   },
+   {
+    "lexile": 630,
+    "url": "https://wasecalesueur.tdslib.org/Record/27801",
+    "note": "Century Co. 1894 edition 630L. Record-level URL is a candidate, not confirmed."
+   }
+  ]
+ },
+ {
+  "id": 45,
+  "title": "Anne of Green Gables",
+  "lexile": 970,
+  "sources": [
+   {
+    "lexile": 970,
+    "url": "https://wasecalesueur.tdslib.org/Record/11421",
+    "note": "Library catalog record; search summary also lists 1935 Grosset & Dunlap, 2003 Signet Classic and 1998 Children's Classics editions at 970L"
+   },
+   {
+    "lexile": 550,
+    "url": "https://library.teachingbooks.net/tb.cgi?tid=367",
+    "note": "TeachingBooks listing"
+   },
+   {
+    "lexile": 560,
+    "url": "https://hds.swanlibraries.net/Axis360/0017872776",
+    "note": "2011 Union Square & Co. eBook per search summary; mapping to record unverified"
+   }
+  ]
+ },
+ {
+  "id": 46,
+  "title": "A Christmas Carol",
+  "lexile": 1020,
+  "sources": [
+   {
+    "lexile": 1020,
+    "url": "https://bookroo.com/books/a-christmas-carol",
+    "note": "Dover ebook listing 1020L (seen in search summary; URL not individually confirmed)"
+   },
+   {
+    "lexile": 920,
+    "url": "https://e-inc.overdrive.com/media/1343153",
+    "note": "OverDrive ebook listing 920L; a 1997 DK edition also 920L"
+   },
+   {
+    "lexile": 990,
+    "url": "https://lapl.overdrive.com/library/available/media/1343153",
+    "note": "OverDrive listing 990L (same title record family; per search summary)"
+   },
+   {
+    "lexile": 560,
+    "url": "https://www.rif.org/literacy-central/book/christmas-carol-scholastic-classics",
+    "note": "Scholastic Classics edition listed at 560L by reading-promotion site"
+   },
+   {
+    "lexile": 500,
+    "url": "https://library.teachingbooks.net/tb.cgi?tid=1353",
+    "note": "TeachingBooks general title entry 500L"
+   }
+  ]
+ },
+ {
+  "id": 43,
+  "title": "Strange Case of Dr Jekyll and Mr Hyde",
+  "lexile": 970,
+  "sources": [
+   {
+    "lexile": 970,
+    "url": "https://libraryweb.overdrive.com/media/1862944",
+    "note": "970L on several catalog records (2007 OUP edition, Boundless eBook). Record-level URL is a candidate, not confirmed."
+   },
+   {
+    "lexile": 890,
+    "url": "https://k12.teachingbooks.net/tb.cgi?tid=6476",
+    "note": "TeachingBooks lists Lexile Level 890L. From search summary, page not opened."
+   },
+   {
+    "lexile": 950,
+    "url": "https://bookroo.com/books/the-strange-case-of-dr-jekyll-and-mr-hyde",
+    "note": "Bookroo listing 950L."
+   },
+   {
+    "lexile": 1040,
+    "url": "https://wasecalesueur.tdslib.org/Record/48914",
+    "note": "2005 Prestwick House edition 1040L per summary; URL is a candidate only."
+   }
+  ]
+ },
+ {
+  "id": 345,
+  "title": "Dracula",
+  "lexile": 1060,
+  "sources": [
+   {
+    "lexile": 1060,
+    "url": "https://wasecalesueur.tdslib.org/Record/263905",
+    "note": "Library catalog record per search summary; Dover and Tor editions listed as HL 1060L"
+   },
+   {
+    "lexile": 1070,
+    "url": "https://austinlibrary.overdrive.com/media/480126",
+    "note": "OverDrive ebook based on Project Gutenberg text"
+   },
+   {
+    "lexile": 960,
+    "url": "https://catalog.pcpls.org/Record/15883536",
+    "note": "Catalog record per search summary; mapping unverified"
+   },
+   {
+    "lexile": 590,
+    "url": "https://www.TeachingBooks.net/tb.cgi?tid=17445",
+    "note": "Adapted or simplified version, not the original text"
+   }
+  ]
+ },
+ {
+  "id": 36,
+  "title": "The War of the Worlds",
+  "lexile": 1170,
+  "sources": [
+   {
+    "lexile": 1170,
+    "url": "https://bookroo.com/books/war-of-the-worlds",
+    "note": "Library and publisher records for 1968 Scholastic and 2005 Penguin editions list 1170L (per search summary; URL not individually confirmed)"
+   },
+   {
+    "lexile": 1040,
+    "url": "https://teachersdiscovery.com/products/the-war-of-the-worlds-paperback-book-1040l",
+    "note": "Teacher's Discovery paperback listing 1040L"
+   },
+   {
+    "lexile": 900,
+    "url": "https://bookroo.com/books/the-war-of-the-worlds-real-reads",
+    "note": "64-page Real Reads retelling, not the original text"
+   }
+  ]
+ },
+ {
+  "id": 35,
+  "title": "The Time Machine",
+  "lexile": 1010,
+  "sources": [
+   {
+    "lexile": 1010,
+    "url": "https://wasecalesueur.tdslib.org/Record/59731",
+    "note": "1010L on Scholastic, Signet Classic and Lerner editions per catalog summaries. Record-level URL is a candidate, not confirmed."
+   },
+   {
+    "lexile": 620,
+    "url": "https://wvdeli.overdrive.com/media/785140",
+    "note": "OverDrive ebook record 620L; a 1992 Baronet paperback record gives HL 620L."
+   },
+   {
+    "lexile": 680,
+    "url": "https://bookroo.com/books/the-time-machine-classic-starts",
+    "note": "Classic Starts adaptation 680L. Simplified text, not the original; excluded from the unabridged value."
+   }
+  ]
+ },
+ {
+  "id": 289,
+  "title": "The Wind in the Willows",
+  "lexile": 1140,
+  "sources": [
+   {
+    "lexile": 1140,
+    "url": "https://library.teachingbooks.net/tb.cgi?tid=10600",
+    "note": "TeachingBooks entry for the Inga Moore-illustrated edition; word count 24,163"
+   },
+   {
+    "lexile": 1140,
+    "url": "https://brs.swanlibraries.net/Record/a3113861",
+    "note": "2023 Methuen eBook per search summary; mapping unverified"
+   },
+   {
+    "lexile": 810,
+    "url": "https://catalog.wake.gov//Record/282665",
+    "note": "2023-era reissue record per search summary; mapping unverified"
+   },
+   {
+    "lexile": 730,
+    "url": "https://wasecalesueur.tdslib.org/Record/283989",
+    "note": "Penguin 2012 and self-published 2015 editions per search summary; mapping unverified"
+   },
+   {
+    "lexile": 540,
+    "url": "https://discovery.roundrocktexas.gov/Record/12716",
+    "note": "2012 Usborne and 1994 Puffin editions per search summary; mapping unverified"
+   }
+  ]
+ },
+ {
+  "id": 910,
+  "title": "White Fang",
+  "lexile": 900,
+  "sources": [
+   {
+    "lexile": 900,
+    "url": "https://wasecalesueur.tdslib.org/Record/6639",
+    "note": "Library record for 1905 Macmillan printing listing 900L"
+   },
+   {
+    "lexile": 900,
+    "url": "https://library.teachingbooks.net/tb.cgi?tid=7375",
+    "note": "TeachingBooks listing 900L"
+   },
+   {
+    "lexile": 970,
+    "url": "https://lernerbooks.com/shop/show/14144",
+    "note": "Later Puffin and Franklin Watts printings list 970L (per search summary; URL not individually confirmed)"
+   },
+   {
+    "lexile": 1010,
+    "url": "https://bookroo.com/books/white-fang-puffin-classics",
+    "note": "Barnes & Noble edition paired with The Call of the Wild listing 1010L (per search summary)"
+   },
+   {
+    "lexile": 720,
+    "url": "https://bookroo.com/books/white-fang-classic-starts",
+    "note": "Classic Starts adaptation, likely adapted text"
+   }
+  ]
+ },
+ {
+  "id": 2701,
+  "title": "Moby Dick",
+  "lexile": 1200,
+  "sources": [
+   {
+    "lexile": 1200,
+    "url": "https://catalog.eulesstx.gov/Record/70910",
+    "note": "1200L on Duke Classics, B&N Classics and Macmillan 1962 records per summary. Record-level URL is a candidate, not confirmed."
+   },
+   {
+    "lexile": 1230,
+    "url": "https://board.noblenet.org/GroupedWork/57492578-73ea-75a0-7624-5f5ef0b2f2c4-eng/Home",
+    "note": "Noble Net catalog record 1230L; OverDrive listing also 1230L."
+   },
+   {
+    "lexile": 1150,
+    "url": "https://eh.catalog.lionlibraries.org/Record/.b12681453",
+    "note": "Nelson Doubleday, OUP and CreateSpace records 1150L (HL-coded). Candidate URL, not confirmed."
+   },
+   {
+    "lexile": 420,
+    "url": "https://TeachingBooks.net/tb.cgi?tid=4616",
+    "note": "TeachingBooks Lexile Level 420L; likely a simplified or abridged text, excluded from the unabridged value."
+   }
+  ]
+ },
+ {
+  "id": 14838,
+  "title": "The Tale of Peter Rabbit",
+  "lexile": 660,
+  "sources": [
+   {
+    "lexile": 660,
+    "url": "https://mlc.tdslib.org/Record/5471",
+    "note": "Library catalog record listing AD 660L; a 1902 Frederick Warne record and a 2004 Grosset & Dunlap printing show the same value per search summary"
+   },
+   {
+    "lexile": 660,
+    "url": "https://bookroo.com/books/the-tale-of-peter-rabbit",
+    "note": "Bookroo listing; reading age 3-7"
+   }
+  ]
+ },
+ {
+  "id": 1400,
+  "title": "Great Expectations",
+  "lexile": 1150,
+  "sources": [
+   {
+    "lexile": 1150,
+    "url": "https://wasecalesueur.tdslib.org/Record/41063",
+    "note": "Most common figure across Penguin 2003, Scholastic 2002, Vintage 2012/2017 records (per search summary; URL not individually confirmed)"
+   },
+   {
+    "lexile": 890,
+    "url": "https://bookroo.com/books/great-expectations",
+    "note": "Oxford World's Classics edition listing 890L"
+   },
+   {
+    "lexile": 460,
+    "url": "https://school.teachingbooks.net/tb.cgi?tid=2827",
+    "note": "TeachingBooks listing 460L with ATOS 9.2"
+   },
+   {
+    "lexile": 170,
+    "url": "https://bookroo.com/books/great-expectations-9781622507184",
+    "note": "Timeless Classics edition, listing ambiguous"
+   }
+  ]
+ },
+ {
+  "id": 1260,
+  "title": "Jane Eyre",
+  "lexile": 890,
+  "sources": [
+   {
+    "lexile": 890,
+    "url": "https://lightsailed.com/catalog/book/jane-eyre-charlotte-bronte/9780679641186",
+    "note": "890L on LightSail listing; also Dover eBook and B&N Classics per summary, attributed to MetaMetrics."
+   },
+   {
+    "lexile": 840,
+    "url": "https://lightsailed.com/catalog/book/jane-eyre-charlotte-bronte/9780307771667",
+    "note": "HarperPerennial 2011 and Chiltern 2018 editions 840L per summary; URL is a candidate only."
+   },
+   {
+    "lexile": 560,
+    "url": "https://library.teachingbooks.net/tb.cgi?tid=3593",
+    "note": "TeachingBooks lists 560L for one edition; ReadingVine notes 560L-890L range by edition."
+   },
+   {
+    "lexile": 960,
+    "url": "https://www.lessonplanet.com/teachers/nagoya-university-charlotte-bronte-jane-eyre-1846",
+    "note": "960L tied to a Nagoya University digital copy per Lesson Planet."
+   }
+  ]
+ },
+ {
+  "id": 33,
+  "title": "The Scarlet Letter",
+  "lexile": null,
+  "sources": [
+   {
+    "lexile": 1420,
+    "url": "https://www.readinglist.school/book/the-scarlet-letter",
+    "note": "Reading-list site citing MetaMetrics; also a 1997 Buccaneer Books edition per search summary"
+   },
+   {
+    "lexile": 1340,
+    "url": "https://wasecalesueur.tdslib.org/Record/23670",
+    "note": "International Collectors Library edition per search summary; mapping unverified"
+   },
+   {
+    "lexile": 1280,
+    "url": "https://wasecalesueur.tdslib.org/Record/7063",
+    "note": "Barnes & Noble editions per search summary; mapping unverified"
+   },
+   {
+    "lexile": 810,
+    "url": "https://wasecalesueur.tdslib.org/Record/69649",
+    "note": "Signet Classics edition per search summary; mapping unverified"
+   },
+   {
+    "lexile": null,
+    "url": "https://teachingbooks.net/tb.cgi?tid=5970",
+    "note": "TeachingBooks listing found but no Lexile value shown in search results; not verified"
+   }
+  ]
+ },
+ {
+  "id": 829,
+  "title": "Gulliver's Travels",
+  "lexile": 1370,
+  "sources": [
+   {
+    "lexile": 1370,
+    "url": "https://catalog.pcpls.org/Record/13407140",
+    "note": "Unabridged editions (1986 OUP, 1997 Puffin) list 1370L (per search summary; URL not individually confirmed)"
+   },
+   {
+    "lexile": 1330,
+    "url": "https://gvd.swanlibraries.net/Record/a1539908",
+    "note": "1999 Signet Classic edition listing 1330L (per search summary; URL not individually confirmed)"
+   },
+   {
+    "lexile": 1240,
+    "url": "https://catalog.pcpls.org/Record/6125239",
+    "note": "2016 Puffin edition listing 1240L; same ISBN shows 1370L in another catalog"
+   },
+   {
+    "lexile": 1300,
+    "url": "https://wasecalesueur.tdslib.org/Record/44015",
+    "note": "Slightly abridged 1975 Grosset & Dunlap and c1995 Baronet editions listing 1300L (per search summary; URL not individually confirmed)"
+   },
+   {
+    "lexile": 1040,
+    "url": "https://bookroo.com/books/gullivers-travels-classic-starts",
+    "note": "Classic Starts edition listing 1040L, abridged"
+   },
+   {
+    "lexile": 479,
+    "url": "https://bookroo.com/books/gullivers-travels-core-classics",
+    "note": "Core Classics edition listing about 479L, abridged"
+   }
+  ]
+ },
+ {
+  "id": 73,
+  "title": "The Red Badge of Courage",
+  "lexile": 900,
+  "sources": [
+   {
+    "lexile": 900,
+    "url": "https://wasecalesueur.tdslib.org/Record/261681",
+    "note": "900L on 1962 Macmillan, 1976 Longriver, 2002 ABDO, 2013 HarperCollins Canada and 2010 Library of America records per summary. Record-level URL is a candidate, not confirmed."
+   },
+   {
+    "lexile": 680,
+    "url": "https://chester.aspendiscovery.org/GroupedWork/5d1aafb2-af4b-ce69-1c0e-8a1ed5287ce3-eng",
+    "note": "HL 680L on 1991 Steck-Vaughn and 1998 Prentice Hall editions per summary; candidate URL."
+   },
+   {
+    "lexile": 550,
+    "url": "https://school.teachingbooks.net/tb.cgi?tid=5683",
+    "note": "TeachingBooks 550L with word count 45,974; appears tied to an adapted version, so not used for the original text."
+   }
+  ]
+ },
+ {
+  "id": 2852,
+  "title": "The Hound of the Baskervilles",
+  "lexile": 1010,
+  "sources": [
+   {
+    "lexile": 1010,
+    "url": "https://TeachingBooks.net/tb.cgi?tid=3175",
+    "note": "TeachingBooks; Lexile 1010L, ATOS 8.3, word count 57,689"
+   },
+   {
+    "lexile": 1010,
+    "url": "https://catalog.saclibrary.org/Record/.b17058892",
+    "note": "Catalog record per search summary (2001 Signet Classic, 1963 Berkley and 1902 Dover editions list 1010L); mapping unverified"
+   },
+   {
+    "lexile": 1090,
+    "url": "https://gsd.swanlibraries.net/Record/a1969138",
+    "note": "Grosset & Dunlap and Dell 1962 editions per search summary; mapping unverified"
+   },
+   {
+    "lexile": 1170,
+    "url": "https://ess.swanlibraries.net/Record/a60956",
+    "note": "1998 Oxford University Press annotated edition per search summary; mapping unverified"
+   },
+   {
+    "lexile": 670,
+    "url": "https://bookroo.com/books/oxford-bookworms-library-the-hound-of-the-baskervilles-level-4-1400-word-vocabulary-revised",
+    "note": "Oxford Bookworms adaptation (simplified, not original text)"
+   }
+  ]
+ },
+ {
+  "id": 11757,
+  "title": "The Velveteen Rabbit",
+  "lexile": 1050,
+  "sources": [
+   {
+    "lexile": 1050,
+    "url": "https://www.raz-plus.com/books/classics/classic/?id=3375",
+    "note": "Raz-Plus classic entry listing 1050L"
+   },
+   {
+    "lexile": 1050,
+    "url": "https://chester.aspendiscovery.org/Record/1165662",
+    "note": "Library record (1983 edition) listing AD 1050L (per search summary; URL not individually confirmed)"
+   },
+   {
+    "lexile": 520,
+    "url": "https://tsdev-testing-farfaria.teachingstrategies.com/en/the-velveteen-rabbit",
+    "note": "FarFaria preview showing 520L with word count 1026, likely an excerpt or adaptation"
+   }
+  ]
+ },
+ {
+  "id": 768,
+  "title": "Wuthering Heights",
+  "lexile": 880,
+  "sources": [
+   {
+    "lexile": 880,
+    "url": "https://wasecalesueur.tdslib.org/Record/312787",
+    "note": "880L on 2010 Harper Press, 1999 OUP, 2011 Signet Classics and 2003 Penguin records per summary. Record-level URL is a candidate, not confirmed."
+   },
+   {
+    "lexile": 960,
+    "url": "https://wasecalesueur.tdslib.org/Record/43329",
+    "note": "960L on 1993 B&N and Duke Classics ebook per summary; candidate URL."
+   },
+   {
+    "lexile": 870,
+    "url": "https://dgs.swanlibraries.net/GroupedWork/fb136e8f-940e-beb9-4cf9-97ce07c97b24/Home",
+    "note": "Lerner edition 870L per summary; candidate URL."
+   }
+  ]
+ },
+ {
+  "id": 64317,
+  "title": "The Great Gatsby",
+  "lexile": 1070,
+  "sources": [
+   {
+    "lexile": 1070,
+    "url": "https://lexile.com/wp-content/uploads/2017/08/The-Great-Gatsby_1185-1385.pdf",
+    "note": "MetaMetrics / Lexile.com document; the most authoritative source found"
+   },
+   {
+    "lexile": 1010,
+    "url": "https://mlc.tdslib.org/Record/258695",
+    "note": "Library catalog records (HL 1010L) per search summary; mapping unverified"
+   }
+  ]
+ },
+ {
+  "id": 5200,
+  "title": "Metamorphosis",
+  "lexile": 1340,
+  "sources": [
+   {
+    "lexile": 1340,
+    "url": "https://www.readingvine.com/books/the-metamorphosis/",
+    "note": "Reading Vine guide listing Lexile 1340L, ATOS 4.4"
+   },
+   {
+    "lexile": 1340,
+    "url": "https://eps.swanlibraries.net/Record/a2084209",
+    "note": "Library catalog records (Modern Library 2013, Vanguard 1946) list 1340L (per search summary; URL not individually confirmed)"
+   }
+  ]
+ },
+ {
+  "id": 23,
+  "title": "Narrative of the Life of Frederick Douglass",
+  "lexile": 1080,
+  "sources": [
+   {
+    "lexile": 1080,
+    "url": "https://readinglist.school/book/narrative-of-the-life-of-frederick-douglass",
+    "note": "Reading-list site lists 1080L citing MetaMetrics. From search summary, page not opened."
+   },
+   {
+    "lexile": 1080,
+    "url": "https://wasecalesueur.tdslib.org/Record/17610",
+    "note": "Dover edition (ISBN 9780486284996) 1080L per summary; candidate URL."
+   },
+   {
+    "lexile": 1040,
+    "url": "https://lernerbooks.com/shop/show/13851",
+    "note": "Lerner edition 1040L per summary."
+   },
+   {
+    "lexile": 920,
+    "url": "https://wasecalesueur.tdslib.org/Record/297841",
+    "note": "Cambridge University Press 2011 edition 920L per summary; candidate URL."
+   },
+   {
+    "lexile": 1050,
+    "url": "https://secure-media.collegeboard.org/digitalServices/pdf/springboard/springboard-text-complexity-mini-lesson-G7.pdf",
+    "note": "SpringBoard Grade 7 excerpt Quantitative 1050L; excerpt-level measure, not the full book."
+   }
+  ]
+ }
 ]

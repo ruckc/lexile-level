@@ -1,7 +1,10 @@
 {
-	"intercept": 1853.5592009110637,
-	"bLogSentenceLength": 391.5888073782213,
-	"bMeanZipf": -342.47749784657304,
-	"trainedOn": 34,
-	"rmse": 121.57607723804115
+	"intercept": -2428.85436997874,
+	"weights": {
+		"meanWordLength": 606.7780404486408,
+		"longWordShare": -2019.1651937549607,
+		"lmslXzipf": 70.78165573952393
+	},
+	"trainedOn": 33,
+	"rmse": 108
 }

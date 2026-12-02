@@ -9,8 +9,8 @@ export type WordFreq = Record<string, number>;
 
 export interface Model {
 	intercept: number;
-	bLogSentenceLength: number;
-	bMeanZipf: number;
+	/** feature name -> coefficient (features are keys of Features) */
+	weights: Record<string, number>;
 	trainedOn: number;
 	rmse: number;
 }
@@ -23,6 +23,11 @@ export interface Features {
 	logMeanSentenceLength: number;
 	meanZipf: number;
 	rareWordShare: number;
+	meanWordLength: number;
+	longWordShare: number;
+	sdLogSentenceLength: number;
+	meanZipfSq: number;
+	lmslXzipf: number;
 }
 
 const ABBREV = /\b(Mr|Mrs|Ms|Dr|St|Jr|Sr|Prof|Capt|Col|Gen|Lt|Mt|vs|etc|e\.g|i\.e|No)\.\s/g;
@@ -80,16 +85,27 @@ export function extractFeatures(text: string, freq: WordFreq): Features {
 	let mz = 0;
 	let rare = 0;
 	let words = 0;
+	let chars = 0;
+	let long = 0;
+	let lmslSq = 0;
+	let cross = 0;
+	let mzSq = 0;
 	for (const slice of slices) {
 		const w = slice.flat();
-		lmsl += Math.log(w.length / slice.length);
+		const l = Math.log(w.length / slice.length);
+		lmsl += l;
+		lmslSq += l * l;
 		let z = 0;
 		for (const word of w) {
 			const f = zipf(word, freq);
 			z += f;
 			if (f < 3) rare++;
+			chars += word.length;
+			if (word.length >= 7) long++;
 		}
 		mz += z / w.length;
+		mzSq += (z / w.length) ** 2;
+		cross += l * (z / w.length);
 		words += w.length;
 	}
 	const k = Math.max(slices.length, 1);
@@ -100,12 +116,19 @@ export function extractFeatures(text: string, freq: WordFreq): Features {
 		meanSentenceLength: words / Math.max(sentences.length, 1),
 		logMeanSentenceLength: lmsl / k,
 		meanZipf: mz / k,
-		rareWordShare: words ? rare / words : 0
+		rareWordShare: words ? rare / words : 0,
+		meanWordLength: words ? chars / words : 0,
+		longWordShare: words ? long / words : 0,
+		sdLogSentenceLength: Math.sqrt(Math.max(lmslSq / k - (lmsl / k) ** 2, 0)),
+		meanZipfSq: mzSq / k,
+		lmslXzipf: cross / k
 	};
 }
 
 export function predict(f: Features, m: Model): number {
-	return m.intercept + m.bLogSentenceLength * f.logMeanSentenceLength + m.bMeanZipf * f.meanZipf;
+	let y = m.intercept;
+	for (const [k, w] of Object.entries(m.weights)) y += w * (f[k as keyof Features] as number);
+	return y;
 }
 
 /** Rounds like published measures (nearest 10L) and formats BR for beginning readers. */
