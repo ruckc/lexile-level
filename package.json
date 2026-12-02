@@ -1,0 +1,30 @@
+{
+	"name": "lexile-level",
+	"private": true,
+	"version": "0.1.0",
+	"type": "module",
+	"scripts": {
+		"dev": "vite dev",
+		"build": "vite build",
+		"preview": "vite preview",
+		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+		"fetch-corpus": "./scripts/fetch-corpus.sh",
+		"wordfreq": "uv run --with wordfreq python scripts/export_wordfreq.py src/lib/lexile/wordfreq.json",
+		"train": "node scripts/train.ts"
+	},
+	"devDependencies": {
+		"@sveltejs/adapter-static": "^4.0.1",
+		"@sveltejs/kit": "^3.4.1",
+		"@sveltejs/vite-plugin-svelte": "^7.3.2",
+		"@types/node": "^26.6.11",
+		"svelte": "^5.60.0",
+		"svelte-check": "^4.7.9",
+		"typescript": "^6.0.3",
+		"vite": "^8.4.1"
+	},
+	"dependencies": {
+		"@ruckc/truss-ui": "^1.64.3",
+		"mammoth": "^1.13.0",
+		"pdfjs-dist": "^6.5.438"
+	}
+}
