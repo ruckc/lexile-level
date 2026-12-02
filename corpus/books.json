@@ -2158,5 +2158,581 @@
    1080
   ],
   "agreeing": 6
+ },
+ {
+  "id": 501,
+  "title": "The Story of Doctor Dolittle",
+  "lexile": 580,
+  "mentions": [
+   {
+    "lexile": 580,
+    "url": "https://k12.teachingbooks.net/tb.cgi?tid=9574",
+    "site": "TeachingBooks",
+    "adapted": false,
+    "note": "TeachingBooks lists Lexile Level 580L for the 1920 text (from search summary; page not opened)"
+   },
+   {
+    "lexile": 580,
+    "url": "https://learningally.org/bookdetails/bookid/kq015",
+    "site": "Learning Ally",
+    "adapted": false,
+    "note": "Learning Ally lists 580L, grades 3-7 (from search summary; page not opened)"
+   },
+   {
+    "lexile": 580,
+    "url": "https://bookroo.com/books/the-story-of-doctor-dolittle",
+    "site": "Bookroo",
+    "adapted": false,
+    "note": "Bookroo lists Lexile 580L (from search summary; page not opened)"
+   },
+   {
+    "lexile": 820,
+    "url": "https://lernerbooks.com/shop/show/15332",
+    "site": "Lerner",
+    "adapted": true,
+    "note": "Lerner First Avenue Classics adapted edition, 820L; conflicts with unabridged 580L"
+   }
+  ],
+  "agreeing": 3,
+  "lexileSpread": [
+   580,
+   580
+  ]
+ },
+ {
+  "id": 67098,
+  "title": "Winnie-the-Pooh",
+  "lexile": 790,
+  "mentions": [
+   {
+    "lexile": 790,
+    "url": "https://www.rif.org/literacy-central/book/winnie-pooh",
+    "site": "Reading Is Fundamental",
+    "adapted": false,
+    "note": "RIF listing gives 790L, grades 2-7 (from search summary; page not opened)"
+   },
+   {
+    "lexile": 790,
+    "url": "https://catalog.pcpls.org/Record/18904405",
+    "site": "Pikes Peak / PCPLS library catalog",
+    "adapted": false,
+    "note": "Catalog record reports 790L (from search summary; record not opened, fetch failed)"
+   },
+   {
+    "lexile": 790,
+    "url": "https://wasecalesueur.tdslib.org/Record/197448",
+    "site": "Wasec-LeSueur library catalog",
+    "adapted": false,
+    "note": "Catalog record reports 790L (from search summary; record not opened, fetch failed)"
+   }
+  ],
+  "agreeing": 3,
+  "lexileSpread": [
+   790,
+   790
+  ]
+ },
+ {
+  "id": 14872,
+  "title": "The Tale of Squirrel Nutkin",
+  "lexile": 850,
+  "mentions": [
+   {
+    "lexile": 850,
+    "url": "https://catalog.pcpls.org/Record/14875193",
+    "site": "PCPLS library catalog",
+    "adapted": false,
+    "note": "Warne edition catalog record reports 850L (from search summary; record not opened, fetch failed). Other records in same search show 900L and 1040L, so treat as weaker"
+   },
+   {
+    "lexile": 850,
+    "url": "https://catalog.pcpls.org/Record/12335485",
+    "site": "PCPLS library catalog",
+    "adapted": false,
+    "note": "Catalog record listed among 850L Warne editions in search summary; individual value not directly confirmed"
+   }
+  ],
+  "agreeing": 2,
+  "lexileSpread": [
+   850,
+   850
+  ]
+ },
+ {
+  "id": 14814,
+  "title": "The Tale of Jemima Puddle-Duck",
+  "lexile": 770,
+  "mentions": [
+   {
+    "lexile": 770,
+    "url": "https://TeachingBooks.net/tb.cgi?tid=6593",
+    "site": "TeachingBooks",
+    "adapted": false,
+    "note": "TeachingBooks lists Lexile Level 770L (from search summary; page not opened, redirect)"
+   },
+   {
+    "lexile": 770,
+    "url": "https://bookroo.com/books/the-tale-of-jemima-puddle-duck",
+    "site": "Bookroo",
+    "adapted": false,
+    "note": "Bookroo lists AD770L for Peter Rabbit series edition (from search summary; page not opened)"
+   },
+   {
+    "lexile": 770,
+    "url": "https://www.readbrightly.com/books/9780723247784/the-tale-of-jemima-puddle-duck-by-beatrix-potter/",
+    "site": "ReadBrightly",
+    "adapted": false,
+    "note": "ReadBrightly lists AD770L for Warne hardcover (from search summary; page not opened)"
+   }
+  ],
+  "agreeing": 3,
+  "lexileSpread": [
+   770,
+   770
+  ]
+ },
+ {
+  "id": 14407,
+  "title": "The Tale of Benjamin Bunny",
+  "lexile": 810,
+  "mentions": [
+   {
+    "lexile": 820,
+    "url": "https://BookConnections.org/tb.cgi?tid=6591",
+    "site": "BookConnections (TeachingBooks)",
+    "adapted": false,
+    "note": "Lexile Level 820L (from search summary; page not opened, redirect)"
+   },
+   {
+    "lexile": 810,
+    "url": "https://www.childsworld.com/series/342-tales-by-beatrix-potter?l=x",
+    "site": "Child's World",
+    "adapted": false,
+    "note": "Child's World series page lists Lexile 810 for its edition (from search summary; value not directly confirmed on page)"
+   },
+   {
+    "lexile": 890,
+    "url": "https://www.rif.org/literacy-central/book/tale-benjamin-bunny",
+    "site": "Reading Is Fundamental",
+    "adapted": false,
+    "note": "RIF lists AD890L (from search summary; page not opened). Outlier vs 820/810"
+   }
+  ],
+  "agreeing": 2,
+  "lexileSpread": [
+   810,
+   890
+  ]
+ },
+ {
+  "id": 73011,
+  "title": "The House at Pooh Corner",
+  "lexile": 830,
+  "mentions": [
+   {
+    "lexile": 830,
+    "url": "https://wasecalesueur.tdslib.org/Record/21589",
+    "site": "Wasec-LeSueur library catalog",
+    "adapted": false,
+    "note": "Catalog record listed among 830L entries (from search summary; record not opened, fetch failed)"
+   },
+   {
+    "lexile": 830,
+    "url": "https://wasecalesueur.tdslib.org/Record/134482",
+    "site": "Wasec-LeSueur library catalog",
+    "adapted": false,
+    "note": "Catalog record listed among 830L entries (from search summary; record not opened)"
+   },
+   {
+    "lexile": 830,
+    "url": "https://teachingbooks.net/tb.cgi?tid=8308",
+    "site": "TeachingBooks",
+    "adapted": false,
+    "note": "TeachingBooks page surfaced in same search; 830L attributed via summary, not confirmed on page"
+   }
+  ],
+  "agreeing": 3,
+  "lexileSpread": [
+   830,
+   830
+  ]
+ },
+ {
+  "id": 2770,
+  "title": "Five Little Peppers and How They Grew",
+  "lexile": 860,
+  "mentions": [
+   {
+    "lexile": 860,
+    "url": "https://school.teachingbooks.net/tb.cgi?tid=13061",
+    "site": "TeachingBooks",
+    "adapted": false,
+    "note": "Lexile Level 860L confirmed on page fetch (grades 1-8)"
+   },
+   {
+    "lexile": 860,
+    "url": "https://catalog.pcpls.org/Record/14880054",
+    "site": "PCPLS library catalog",
+    "adapted": false,
+    "note": "Catalog record listed among 860L editions in search summary (1954/1976/1984/1985/2007 editions); record not opened, fetch failed"
+   }
+  ],
+  "agreeing": 2,
+  "lexileSpread": [
+   860,
+   860
+  ]
+ },
+ {
+  "id": 1450,
+  "title": "Pollyanna",
+  "lexile": 870,
+  "mentions": [
+   {
+    "lexile": 870,
+    "url": "https://wasecalesueur.tdslib.org/Record/135079",
+    "site": "Wasec-LeSueur library catalog",
+    "adapted": false,
+    "note": "1913 L.C. Page edition catalog record lists 870L (from search summary; record not opened, fetch failed)"
+   },
+   {
+    "lexile": 870,
+    "url": "https://BookConnections.org/tb.cgi?tid=23517",
+    "site": "BookConnections (TeachingBooks)",
+    "adapted": false,
+    "note": "Lexile Level 870L, grades 1-8 (from search summary; page not opened, redirect)"
+   },
+   {
+    "lexile": 870,
+    "url": "https://lightsailed.com/catalog/book/pollyanna-porter-eleanor-h/9781512466706",
+    "site": "LightSail",
+    "adapted": false,
+    "note": "Listed among 870 catalog results; value not directly confirmed on page"
+   }
+  ],
+  "agreeing": 3,
+  "lexileSpread": [
+   870,
+   870
+  ]
+ },
+ {
+  "id": 205,
+  "title": "Walden, or Life in the Woods",
+  "lexile": 1290,
+  "mentions": [
+   {
+    "lexile": 1300,
+    "url": "https://k12.teachingbooks.net/tb.cgi?tid=7145",
+    "site": "TeachingBooks",
+    "adapted": false,
+    "note": "From search-result summary; not re-fetched. Edition not stated."
+   },
+   {
+    "lexile": 1290,
+    "url": "https://lightsailed.com/catalog/book/walden-henry-david-thoreau/LC00000000413",
+    "site": "LightSail Classics",
+    "adapted": false,
+    "note": "From search-result summary; not re-fetched."
+   }
+  ],
+  "agreeing": 2,
+  "lexileSpread": [
+   1290,
+   1300
+  ]
+ },
+ {
+  "id": 18,
+  "title": "The Federalist Papers",
+  "lexile": 1350,
+  "mentions": [
+   {
+    "lexile": 1350,
+    "url": "https://lightsailed.com/catalog/book/the-federalist-papers/9781101603697",
+    "site": "LightSail Classics",
+    "adapted": false,
+    "note": "Fetched; Penguin Publishing Group edition. No publication year shown."
+   },
+   {
+    "lexile": 1350,
+    "url": "https://catalog.wakegov.com/OverDrive/d6374666-e423-4c8e-a10e-dbb998ee5448/Home",
+    "site": "Wake County Public Libraries (OverDrive)",
+    "adapted": false,
+    "note": "From search-result summary; the URL redirected to catalog.wake.gov and was not re-fetched."
+   }
+  ],
+  "agreeing": 2,
+  "lexileSpread": [
+   1350,
+   1350
+  ]
+ },
+ {
+  "id": 940,
+  "title": "The Last of the Mohicans",
+  "lexile": 1270,
+  "mentions": [
+   {
+    "lexile": 1270,
+    "url": "https://lightsailed.com/catalog/book/the-last-of-the-mohicans-james-fenimore-cooper/LC00000000440",
+    "site": "LightSail Classics",
+    "adapted": false,
+    "note": "From search-result summary; not re-fetched."
+   },
+   {
+    "lexile": 1270,
+    "url": "https://lernerbooks.com/shop/show/14233",
+    "site": "Lerner Publishing Group",
+    "adapted": false,
+    "note": "From search-result summary; not re-fetched."
+   }
+  ],
+  "agreeing": 2,
+  "lexileSpread": [
+   1270,
+   1270
+  ]
+ },
+ {
+  "id": 219,
+  "title": "Heart of Darkness",
+  "lexile": 970,
+  "mentions": [
+   {
+    "lexile": 970,
+    "url": "https://school.teachingbooks.net/tb.cgi?tid=2986",
+    "site": "TeachingBooks",
+    "adapted": false,
+    "note": "From search-result summary; not re-fetched."
+   },
+   {
+    "lexile": 970,
+    "url": "https://hcplc.overdrive.com/library/hive/media/989698",
+    "site": "OverDrive (Harris County Public Library)",
+    "adapted": false,
+    "note": "Fetched; Penguin Publishing Group 2012 edition, ISBN 9781101613689 (EPUB)."
+   }
+  ],
+  "agreeing": 2,
+  "lexileSpread": [
+   970,
+   970
+  ]
+ },
+ {
+  "id": 408,
+  "title": "The Souls of Black Folk",
+  "lexile": 1280,
+  "mentions": [
+   {
+    "lexile": 1280,
+    "url": "https://library.teachingbooks.net/tb.cgi?tid=37354",
+    "site": "TeachingBooks",
+    "adapted": false,
+    "note": "From search-result summary; not re-fetched."
+   },
+   {
+    "lexile": 1280,
+    "url": "https://gvd.swanlibraries.net/Record/a2169559",
+    "site": "Swan Libraries catalog",
+    "adapted": false,
+    "note": "From search-result summary; not re-fetched."
+   }
+  ],
+  "agreeing": 2,
+  "lexileSpread": [
+   1280,
+   1280
+  ]
+ },
+ {
+  "id": 2376,
+  "title": "Up from Slavery: An Autobiography",
+  "lexile": 1320,
+  "mentions": [
+   {
+    "lexile": 1320,
+    "url": "https://school.teachingbooks.net/tb.cgi?tid=31129",
+    "site": "TeachingBooks",
+    "adapted": false,
+    "note": "From search-result summary; not re-fetched."
+   },
+   {
+    "lexile": 1320,
+    "url": "https://gsd.swanlibraries.net/Hoopla/12040426",
+    "site": "Swan Libraries (Hoopla)",
+    "adapted": false,
+    "note": "From search-result summary; the summary attributes a 2023 Hoopla edition at 1320L but the exact record-to-value link was not verified."
+   }
+  ],
+  "agreeing": 2,
+  "lexileSpread": [
+   1320,
+   1320
+  ]
+ },
+ {
+  "id": 147,
+  "title": "Common Sense",
+  "lexile": 1250,
+  "mentions": [
+   {
+    "lexile": 1260,
+    "url": "https://library.teachingbooks.net/tb.cgi?tid=1493",
+    "site": "TeachingBooks",
+    "adapted": false,
+    "note": "From search-result summary; not re-fetched."
+   },
+   {
+    "lexile": 1250,
+    "url": "https://lernerbooks.com/shop/show/17781",
+    "site": "Lerner Publishing Group",
+    "adapted": false,
+    "note": "From search-result summary; the Lerner listing is titled Common Sense and Other Works (a compilation), so the edition may differ."
+   }
+  ],
+  "agreeing": 2,
+  "lexileSpread": [
+   1250,
+   1260
+  ]
+ },
+ {
+  "id": 140,
+  "title": "The Jungle",
+  "lexile": 1170,
+  "mentions": [
+   {
+    "lexile": 1170,
+    "url": "https://TeachingBooks.net/tb.cgi?tid=3726",
+    "site": "TeachingBooks",
+    "adapted": false,
+    "note": "From search-result summary; not re-fetched. Summary also gives word count 121,003."
+   },
+   {
+    "lexile": 1170,
+    "url": "https://www.supersummary.com/the-jungle/teacher-introduction/",
+    "site": "SuperSummary",
+    "adapted": false,
+    "note": "From search-result summary; not re-fetched."
+   }
+  ],
+  "agreeing": 2,
+  "lexileSpread": [
+   1170,
+   1170
+  ]
+ },
+ {
+  "id": 1837,
+  "title": "The Prince and the Pauper",
+  "lexile": 1090,
+  "mentions": [
+   {
+    "lexile": 1090,
+    "url": "https://TeachingBooks.net/tb.cgi?tid=5523",
+    "site": "TeachingBooks",
+    "adapted": false,
+    "note": "From search-result summary; not re-fetched."
+   },
+   {
+    "lexile": 1090,
+    "url": "https://lernerbooks.com/shop/show/14077",
+    "site": "Lerner Publishing Group",
+    "adapted": false,
+    "note": "From search-result summary; not re-fetched."
+   }
+  ],
+  "agreeing": 2,
+  "lexileSpread": [
+   1090,
+   1090
+  ]
+ },
+ {
+  "id": 203,
+  "title": "Uncle Tom's Cabin",
+  "lexile": 1050,
+  "mentions": [
+   {
+    "lexile": 1050,
+    "url": "https://lightsailed.com/catalog/book/uncle-tom-s-cabin-harriet-beecher-stowe/LC00000000454",
+    "site": "LightSail Classics",
+    "adapted": false,
+    "note": "From search-result summary; not re-fetched."
+   },
+   {
+    "lexile": 1050,
+    "url": "https://lightsailed.com/catalog/book/uncle-toms-cabin/9780679641988",
+    "site": "LightSail Classics (Random House ISBN 9780679641988)",
+    "adapted": false,
+    "note": "From search-result summary; not re-fetched."
+   }
+  ],
+  "agreeing": 2,
+  "lexileSpread": [
+   1050,
+   1050
+  ]
+ },
+ {
+  "id": 421,
+  "title": "Kidnapped",
+  "lexile": null,
+  "mentions": [
+   {
+    "lexile": 990,
+    "url": "https://lernerbooks.com/shop/show/15951",
+    "site": "Lerner Publishing Group",
+    "adapted": false,
+    "note": "From search-result summary; not re-fetched."
+   },
+   {
+    "lexile": 950,
+    "url": "https://bookroo.com/books/kidnapped",
+    "site": "Bookroo",
+    "adapted": false,
+    "note": "From search-result summary; not re-fetched. Edition not confirmed as unabridged."
+   }
+  ],
+  "agreeing": 1,
+  "lexileSpread": [
+   990,
+   990
+  ]
+ },
+ {
+  "id": 2397,
+  "title": "The Story of My Life",
+  "lexile": 1150,
+  "mentions": [
+   {
+    "lexile": 1150,
+    "url": "https://bookroo.com/books/story-of-my-life-helen-keller",
+    "site": "Bookroo",
+    "adapted": false,
+    "note": "From search-result summary; not re-fetched."
+   },
+   {
+    "lexile": 1150,
+    "url": "https://portal.learningally.org/Book-Details/BookID/FK657",
+    "site": "Learning Ally",
+    "adapted": false,
+    "note": "From search-result summary; not re-fetched."
+   },
+   {
+    "lexile": 1090,
+    "url": "https://catalog.wakegov.com/Record/698588",
+    "site": "Wake County Public Libraries",
+    "adapted": false,
+    "note": "From search-result summary; a different value from the 1150 pair."
+   }
+  ],
+  "agreeing": 2,
+  "lexileSpread": [
+   1090,
+   1150
+  ]
  }
 ]
