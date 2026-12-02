@@ -18,7 +18,16 @@ import {
 } from '../src/lib/lexile/analyze.ts';
 
 const freq = JSON.parse(readFileSync('src/lib/lexile/wordfreq.json', 'utf8'));
-const books: { id: number; title: string; lexile: number | null }[] = JSON.parse(
+type Book = {
+	id: number;
+	title: string;
+	lexile: number | null;
+	/** Verified per-chapter measures (in order), e.g. from lexile.com lookups. */
+	chapterLexiles?: number[];
+	/** Regex (source) for chapter headings in the Gutenberg text; default matches "CHAPTER I". */
+	chapterPattern?: string;
+};
+const books: Book[] = JSON.parse(
 	readFileSync('corpus/books.json', 'utf8')
 );
 
@@ -41,14 +50,38 @@ function stripGutenberg(t: string): string {
 		.join('\n\n');
 }
 
-type Row = { title: string; lexile: number; f: Features; X: number[][] };
+/** Splits a Gutenberg text into its last `n` chapter-heading sections (skipping the table of contents). */
+function splitChapters(raw: string, n: number, pattern = '^CHAPTER [IVXLC\\d]+\\b'): string[] | null {
+	const s = raw.search(/\*\*\* ?START OF (THE|THIS) PROJECT GUTENBERG[^\n]*\n/i);
+	const e = raw.search(/\*\*\* ?END OF (THE|THIS) PROJECT GUTENBERG/i);
+	const body = raw.slice(s >= 0 ? s : 0, e >= 0 ? e : undefined).replace(/\r/g, '');
+	const starts = [...body.matchAll(new RegExp(pattern, 'gm'))].map((m) => m.index!);
+	if (starts.length < n) return null;
+	const last = starts.slice(-n);
+	return last.map((st, i) => stripGutenberg(body.slice(body.indexOf('\n', st), last[i + 1] ?? body.length)));
+}
+
+type Row = { group: number; title: string; lexile: number; f: Features; X: number[][] };
 const all = books
-	.filter((b) => b.lexile != null && existsSync(`corpus/texts/${b.id}.txt`))
-	.map((b) => ({
-		title: b.title,
-		lexile: b.lexile as number,
-		f: extractFeatures(stripGutenberg(readFileSync(`corpus/texts/${b.id}.txt`, 'utf8')), freq)
-	}));
+	.filter((b) => existsSync(`corpus/texts/${b.id}.txt`))
+	.flatMap((b) => {
+		const raw = readFileSync(`corpus/texts/${b.id}.txt`, 'utf8');
+		// Verified chapter measures replace the (noisier) whole-book consensus label.
+		if (b.chapterLexiles?.length) {
+			const chapters = splitChapters(raw, b.chapterLexiles.length, b.chapterPattern);
+			if (chapters) {
+				return chapters.map((text, i) => ({
+					group: b.id,
+					title: `${b.title} ch.${i + 1}`,
+					lexile: b.chapterLexiles![i],
+					f: extractFeatures(text, freq)
+				}));
+			}
+			console.warn(`! could not split ${b.title} into ${b.chapterLexiles.length} chapters`);
+		}
+		if (b.lexile == null) return [];
+		return [{ group: b.id, title: b.title, lexile: b.lexile, f: extractFeatures(stripGutenberg(raw), freq) }];
+	});
 
 // Standardize slice features over the whole corpus for numerical conditioning.
 const allSlices = all.flatMap((r) => r.f.sliceVectors);
@@ -149,11 +182,15 @@ function toModel(cols: number[], beta: number[], scale: number, n: number, rmse:
 	return { intercept, weights, scale, trainedOn: n, rmse };
 }
 
+/** Leave-one-BOOK-out: a book's chapters never help predict each other. */
 function loo(cols: number[], scale: number, lambda: number) {
-	const preds = rows.map((r) => {
-		const beta = fit(rows.filter((x) => x !== r), cols, scale, lambda);
-		return evalBook(r, cols, beta, scale).theta;
-	});
+	const preds = new Array<number>(rows.length);
+	for (const g of new Set(rows.map((r) => r.group))) {
+		const beta = fit(rows.filter((x) => x.group !== g), cols, scale, lambda);
+		rows.forEach((r, i) => {
+			if (r.group === g) preds[i] = evalBook(r, cols, beta, scale).theta;
+		});
+	}
 	const rmse = Math.sqrt(preds.reduce((s, p, i) => s + (p - rows[i].lexile) ** 2, 0) / rows.length);
 	return { rmse, preds };
 }
@@ -177,7 +214,7 @@ rows.forEach((r, i) => {
 	console.log(`${r.title.padEnd(48)} actual ${String(r.lexile).padStart(4)}  loo ${String(Math.round(best.preds[i])).padStart(4)}  err ${Math.round(d)}`);
 });
 const beta = fit(rows, best.cols, best.scale, best.lambda);
-const model = toModel(best.cols, beta, best.scale, rows.length, Math.round(best.rmse));
+const model = toModel(best.cols, beta, best.scale, new Set(rows.map((r) => r.group)).size, Math.round(best.rmse));
 const within30 = best.preds.filter((p, i) => Math.abs(p - rows[i].lexile) <= 30).length;
 console.log(
 	`features ${best.cols.map((c) => SLICE_FEATURES[c]).join(', ')}  scale ${best.scale}  lambda ${best.lambda}  LOO RMSE ${best.rmse.toFixed(1)}  within ±30: ${within30}/${rows.length}`

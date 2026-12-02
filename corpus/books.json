@@ -73,7 +73,22 @@
    850,
    890
   ],
-  "agreeing": 9
+  "agreeing": 9,
+  "chapterLexiles": [
+   1030,
+   870,
+   860,
+   920,
+   810,
+   860,
+   700,
+   920,
+   790,
+   760,
+   830,
+   1020
+  ],
+  "chapterSource": "lexile.com Find a Book, per-chapter measures for the original text (provided by project owner, 2026-12)"
  },
  {
   "id": 74,
@@ -142,7 +157,45 @@
    450,
    970
   ],
-  "agreeing": 7
+  "agreeing": 7,
+  "chapterLexiles": [
+   790,
+   970,
+   1080,
+   1130,
+   1020,
+   730,
+   730,
+   940,
+   750,
+   770,
+   960,
+   890,
+   990,
+   1110,
+   1000,
+   960,
+   1270,
+   810,
+   760,
+   900,
+   1090,
+   1070,
+   820,
+   1200,
+   610,
+   720,
+   890,
+   730,
+   890,
+   890,
+   870,
+   1060,
+   810,
+   870,
+   960
+  ],
+  "chapterSource": "lexile.com Find a Book, per-chapter measures for the original text (provided by project owner, 2026-12)"
  },
  {
   "id": 76,
