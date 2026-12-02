@@ -46,10 +46,11 @@ export function cleanText(raw: string): string {
 
 export function splitSentences(text: string): string[] {
 	const protectedText = cleanText(text).replace(ABBREV, (m) => m.replace('.', '§'));
-	// Paragraph breaks always end a sentence (headings, list items, dialogue lines).
+	// Paragraph breaks always end a sentence. Terminal punctuation, semicolons, colons and
+	// dashes end a sentence regardless of the next word's case (best fit to published measures).
 	return protectedText
 		.split(/\n\s*\n/)
-		.flatMap((p) => p.replace(/\s+/g, ' ').split(/(?<=[.!?]["')\]]?)\s+(?=["'(\[]?[A-Z0-9])/))
+		.flatMap((p) => p.replace(/\s+/g, ' ').split(/(?<=[.!?;:—]["')\]]?)\s+(?=\S)/))
 		.map((s) => s.replace(/§/g, '.').trim())
 		.filter((s) => tokenize(s).length > 0);
 }

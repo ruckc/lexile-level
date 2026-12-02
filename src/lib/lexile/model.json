@@ -1,10 +1,11 @@
 {
-	"intercept": -2428.85436997874,
+	"intercept": -2606.406588997196,
 	"weights": {
-		"meanWordLength": 606.7780404486408,
-		"longWordShare": -2019.1651937549607,
-		"lmslXzipf": 70.78165573952393
+		"meanWordLength": 537.8192134587384,
+		"longWordShare": -1833.5116013208706,
+		"sdLogSentenceLength": 920.9533877132288,
+		"lmslXzipf": 97.50379415355688
 	},
 	"trainedOn": 33,
-	"rmse": 108
+	"rmse": 77
 }

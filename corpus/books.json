@@ -3,7 +3,7 @@
   "id": 11,
   "title": "Alice's Adventures in Wonderland",
   "lexile": 880,
-  "sources": [
+  "mentions": [
    {
     "lexile": 880,
     "url": "https://BookConnections.org/tb.cgi?tid=152",
@@ -18,14 +18,68 @@
     "lexile": 860,
     "url": "https://www.simonandschuster.com/books/Alices-Adventures-in-Wonderland/Lewis-Carroll/Aladdin-Classics/9780689833755",
     "note": "Scholastic 860L per summary; record-level URL not confirmed (candidate only)."
+   },
+   {
+    "lexile": 880,
+    "url": "https://www.teachingbooks.net/tb.cgi?tid=83258",
+    "site": "TeachingBooks",
+    "adapted": false,
+    "note": "Original 1865 text per search summary"
+   },
+   {
+    "lexile": 890,
+    "url": "https://amblesideonline.org/art-lexile",
+    "site": "Ambleside Online",
+    "adapted": false,
+    "note": "Reading list; listed as 5th grade level"
+   },
+   {
+    "lexile": 850,
+    "url": "https://www.rif.org/literacy-central/book/scholastic-junior-classics-alice-in-wonderland",
+    "site": "Reading Is Fundamental",
+    "adapted": true,
+    "note": "Scholastic Junior Classics edition"
+   },
+   {
+    "lexile": 850,
+    "url": "https://lernerbooks.com/shop/show/13536",
+    "site": "Lerner",
+    "adapted": false,
+    "note": "Publisher catalog listing"
+   },
+   {
+    "lexile": 880,
+    "url": "https://www.simonandschuster.com/books/Alices-Adventures-in-Wonderland/Lewis-Carroll/Aladdin-Classics/9780689833755",
+    "site": "Simon & Schuster",
+    "adapted": false,
+    "note": "Aladdin trade paperback ISBN 9780689833755; cited as certified by MetaMetrics"
+   },
+   {
+    "lexile": 860,
+    "url": "https://lightsailed.com/catalog/book/alices-adventures-in-wonderland/9781101997369",
+    "site": "LightSail",
+    "adapted": false,
+    "note": "Penguin Young Readers edition ISBN 9781101997369"
+   },
+   {
+    "lexile": 880,
+    "url": "https://www.rif.org/literacy-central/book/alices-adventures-wonderland-0",
+    "site": "Reading Is Fundamental",
+    "adapted": false,
+    "note": "Aerie 1988 edition ISBN 9780812504187"
    }
-  ]
+  ],
+  "lexileSpread": [
+   850,
+   890
+  ],
+  "agreeing": 9
  },
  {
   "id": 74,
   "title": "The Adventures of Tom Sawyer",
-  "lexile": 950,
-  "sources": [
+  "lexile": 970,
+  "mentions": [
    {
     "lexile": 950,
     "url": "https://readinglist.school/book/the-adventures-of-tom-sawyer",
@@ -40,14 +94,61 @@
     "lexile": 450,
     "url": "https://library.teachingbooks.net/tb.cgi?a=1&tid=97",
     "note": "TeachingBooks listing; likely an adapted or differently measured version, outlier"
+   },
+   {
+    "lexile": 970,
+    "url": "https://www.simonandschuster.net/books/The-Adventures-of-Tom-Sawyer/Mark-Twain/Aladdin-Classics/9780689842245",
+    "site": "simonandschuster.net",
+    "adapted": false,
+    "note": "Aladdin Classics edition, ISBN 9780689842245"
+   },
+   {
+    "lexile": 970,
+    "url": "https://parents.simonandschuster.com/9780689842245",
+    "site": "parents.simonandschuster.com",
+    "adapted": false,
+    "note": "Same Aladdin Classics ISBN"
+   },
+   {
+    "lexile": 970,
+    "url": "https://www.rif.org/literacy-central/book/adventures-tom-sawyer-0",
+    "site": "rif.org",
+    "adapted": false,
+    "note": "Summary says AmazonClassics edition; not verified on page"
+   },
+   {
+    "lexile": 930,
+    "url": "https://lightsailed.com/catalog/book/the-adventures-of-tom-sawyer-mark-twain/LC00000000254",
+    "site": "lightsailed.com",
+    "adapted": false,
+    "note": "Lerner/LightSail edition per summary"
+   },
+   {
+    "lexile": 910,
+    "url": "https://www.booksource.com/Products/Adventures-Of-Tom-Sawyer--The__0141321105.aspx",
+    "site": "booksource.com",
+    "adapted": false,
+    "note": "Penguin Puffin Classics edition per summary"
+   },
+   {
+    "lexile": 450,
+    "url": "https://library.teachingbooks.net/tb.cgi?tid=97",
+    "site": "teachingbooks.net",
+    "adapted": false,
+    "note": "Outlier value per summary; attribution to this page not confirmed"
    }
-  ]
+  ],
+  "lexileSpread": [
+   450,
+   970
+  ],
+  "agreeing": 7
  },
  {
   "id": 76,
   "title": "Adventures of Huckleberry Finn",
-  "lexile": 990,
-  "sources": [
+  "lexile": 980,
+  "mentions": [
    {
     "lexile": 990,
     "url": "https://wasecalesueur.tdslib.org/Record/25400",
@@ -82,14 +183,33 @@
     "lexile": 590,
     "url": "https://bookshare.org/browse/book/4458609",
     "note": "Classic Adventures edition, likely adapted text"
+   },
+   {
+    "lexile": 980,
+    "url": "https://www.readingvine.com/books/adventures-of-huckleberry-finn/",
+    "site": "readingvine.com",
+    "adapted": false,
+    "note": "Third-party reading guide; cites MetaMetrics chapter-level average near 980L"
+   },
+   {
+    "lexile": 650,
+    "url": "https://school.teachingbooks.net/tb.cgi?tid=17411",
+    "site": "teachingbooks.net",
+    "adapted": true,
+    "note": "Search summary ties this record to the Dotti Enderle adaptation (grades 5-8); the same tid also appears as 650L for the original text in another summary, so the edition is unclear"
    }
-  ]
+  ],
+  "lexileSpread": [
+   650,
+   990
+  ],
+  "agreeing": 5
  },
  {
   "id": 120,
   "title": "Treasure Island",
-  "lexile": 1070,
-  "sources": [
+  "lexile": 980,
+  "mentions": [
    {
     "lexile": 1070,
     "url": "https://wasecalesueur.tdslib.org/Record/289493",
@@ -109,14 +229,54 @@
     "lexile": 970,
     "url": "https://library.teachingbooks.net/tb.cgi?tid=6925",
     "note": "HL 970L per HL-coded editions. Record-level URL is a candidate, not confirmed."
+   },
+   {
+    "lexile": 1070,
+    "url": "https://library.teachingbooks.net/tb.cgi?tid=6925",
+    "site": "TeachingBooks",
+    "adapted": false,
+    "note": "Novel listing"
+   },
+   {
+    "lexile": 980,
+    "url": "https://lernerbooks.com/shop/show/14145",
+    "site": "Lerner",
+    "adapted": false,
+    "note": "Reading level Grade 7 also listed"
+   },
+   {
+    "lexile": 980,
+    "url": "https://www.rif.org/literacy-central/book/treasure-island",
+    "site": "Reading Is Fundamental",
+    "adapted": false,
+    "note": "AmazonClassics edition"
+   },
+   {
+    "lexile": 850,
+    "url": "https://bookroo.com/books/treasure-island-core-classics",
+    "site": "Bookroo",
+    "adapted": false,
+    "note": "Core Classics edition"
+   },
+   {
+    "lexile": 870,
+    "url": "https://tes.com/teaching-resource/treasure-island-robert-louis-stevenson-13194697",
+    "site": "TES",
+    "adapted": false,
+    "note": "Teacher resource page; secondary source"
    }
-  ]
+  ],
+  "lexileSpread": [
+   850,
+   1070
+  ],
+  "agreeing": 4
  },
  {
   "id": 16,
   "title": "Peter Pan",
   "lexile": 920,
-  "sources": [
+  "mentions": [
    {
     "lexile": 920,
     "url": "https://eps.swanlibraries.net/Record/a1316115",
@@ -146,14 +306,68 @@
     "lexile": 750,
     "url": "https://lib.teachingbooks.net/tb.cgi?tid=8524",
     "note": "TeachingBooks entry for the 1904 text"
+   },
+   {
+    "lexile": 920,
+    "url": "https://ess.swanlibraries.net/Record/a1316115",
+    "site": "swanlibraries.net",
+    "adapted": false,
+    "note": "Library record for full-length edition, AR 7.2"
+   },
+   {
+    "lexile": 920,
+    "url": "https://ins.swanlibraries.net/Record/a1803735",
+    "site": "swanlibraries.net",
+    "adapted": false,
+    "note": "Scholastic edition per library record"
+   },
+   {
+    "lexile": 920,
+    "url": "https://www.booksource.com/Products/Peter-Pan__0689866917.aspx",
+    "site": "booksource.com",
+    "adapted": false,
+    "note": "Aladdin Classics paperback per summary"
+   },
+   {
+    "lexile": 900,
+    "url": "https://lernerbooks.com/shop/show/14513",
+    "site": "lernerbooks.com",
+    "adapted": false,
+    "note": "Lerner First Avenue Classics edition, Peter Pan (Peter and Wendy)"
+   },
+   {
+    "lexile": 860,
+    "url": "https://antigopl.catalog.wvls.org/Record/.b11023284",
+    "site": "catalog.wvls.org",
+    "adapted": false,
+    "note": "Older printing (Bantam) per summary"
+   },
+   {
+    "lexile": 1040,
+    "url": "https://library.teachingbooks.net/tb.cgi?tid=21797",
+    "site": "teachingbooks.net",
+    "adapted": true,
+    "note": "Pop-up picture-book edition, not the novel text"
+   },
+   {
+    "lexile": 420,
+    "url": "https://abdobooks.com/shop/show/13599",
+    "site": "abdobooks.com",
+    "adapted": true,
+    "note": "Picture-book version"
    }
-  ]
+  ],
+  "lexileSpread": [
+   750,
+   980
+  ],
+  "agreeing": 9
  },
  {
   "id": 113,
   "title": "The Secret Garden",
   "lexile": 970,
-  "sources": [
+  "mentions": [
    {
     "lexile": 970,
     "url": "https://www.simonandschuster.com/books/The-Secret-Garden/Frances-Hodgson-Burnett/Aladdin-Classics/9780689831416",
@@ -168,14 +382,54 @@
     "lexile": 950,
     "url": "https://library.teachingbooks.net/tb.cgi?tid=6025",
     "note": "TeachingBooks listing 950L; a 1999 Scholastic edition record also shows 950L"
+   },
+   {
+    "lexile": 970,
+    "url": "https://shop.scholastic.com/parent-ecommerce/books/scholastic-classic-the-secret-garden-9780439099394.html",
+    "site": "shop.scholastic.com",
+    "adapted": false,
+    "note": "Scholastic Classics paperback, ISBN 9780439099394"
+   },
+   {
+    "lexile": 970,
+    "url": "https://www.simonandschuster.net/books/9781442457508",
+    "site": "simonandschuster.net",
+    "adapted": false,
+    "note": "Simon & Schuster Aladdin Classics edition"
+   },
+   {
+    "lexile": 970,
+    "url": "https://lernerbooks.com/shop/show/13535",
+    "site": "lernerbooks.com",
+    "adapted": false,
+    "note": "Lerner listing, Lexile 970"
+   },
+   {
+    "lexile": 970,
+    "url": "https://www.booksource.com/products/secret-garden--the__006440188X.aspx",
+    "site": "booksource.com",
+    "adapted": false,
+    "note": "Booksource listing, Lexile 970L with AR level 6.3"
+   },
+   {
+    "lexile": 960,
+    "url": "https://kids.getepic.com/book/46069839/the-secret-garden",
+    "site": "getepic.com",
+    "adapted": false,
+    "note": "Epic digital version, LEXILE 960L per search summary; the exact Epic book id is uncertain"
    }
-  ]
+  ],
+  "lexileSpread": [
+   950,
+   970
+  ],
+  "agreeing": 8
  },
  {
   "id": 271,
   "title": "Black Beauty",
   "lexile": 1020,
-  "sources": [
+  "mentions": [
    {
     "lexile": 1020,
     "url": "https://library.teachingbooks.net/tb.cgi?tid=846",
@@ -195,14 +449,40 @@
     "lexile": 810,
     "url": "https://www.isbe.net/Documents/lexile.pdf",
     "note": "Scholastic editions 810L per summary; URL is a candidate only and not confirmed to show this value."
+   },
+   {
+    "lexile": 1020,
+    "url": "https://lernerbooks.com/shop/show/14586",
+    "site": "Lerner",
+    "adapted": false,
+    "note": "Publisher catalog listing"
+   },
+   {
+    "lexile": 361,
+    "url": "https://bookroo.com/books/black-beauty-penguin-young-readers-level-4",
+    "site": "Bookroo",
+    "adapted": true,
+    "note": "Penguin Young Readers Level 4 simplified retelling; value described as an estimate"
+   },
+   {
+    "lexile": 700,
+    "url": "https://bookroo.com/books/black-beauty-classic-starts",
+    "site": "Bookroo",
+    "adapted": true,
+    "note": "Classic Starts edition"
    }
-  ]
+  ],
+  "lexileSpread": [
+   810,
+   1020
+  ],
+  "agreeing": 4
  },
  {
   "id": 514,
   "title": "Little Women",
   "lexile": 1300,
-  "sources": [
+  "mentions": [
    {
     "lexile": 1300,
     "url": "https://school.teachingbooks.net/tb.cgi?tid=4097",
@@ -217,14 +497,61 @@
     "lexile": 1300,
     "url": "https://pls.overdrive.com/media/1270124",
     "note": "OverDrive listing"
+   },
+   {
+    "lexile": 1300,
+    "url": "https://www.simonandschuster.com/books/Little-Women/Louisa-May-Alcott/9780689835315",
+    "site": "simonandschuster.com",
+    "adapted": false,
+    "note": "Aladdin edition, certified by MetaMetrics per summary"
+   },
+   {
+    "lexile": 1300,
+    "url": "https://bookroo.com/books/little-women-penguin-classics",
+    "site": "bookroo.com",
+    "adapted": false,
+    "note": "Penguin Classics edition per summary"
+   },
+   {
+    "lexile": 1300,
+    "url": "https://scd.swanlibraries.net/Axis360/0023560281",
+    "site": "swanlibraries.net",
+    "adapted": false,
+    "note": "Library record per summary"
+   },
+   {
+    "lexile": 1190,
+    "url": "https://lightsailed.com/catalog/book/little-women/9780593204498",
+    "site": "lightsailed.com",
+    "adapted": false,
+    "note": "LightSail Classics edition per summary; URL-to-value mapping not confirmed"
+   },
+   {
+    "lexile": 630,
+    "url": "https://www.booksource.com/Products/Little-Women-(Bantam-Classic)__0553212753.aspx",
+    "site": "booksource.com",
+    "adapted": false,
+    "note": "Bantam Classic; likely data outlier vs 1300L"
+   },
+   {
+    "lexile": 460,
+    "url": "https://www.booksource.com/Products/Little-Women-(Adaptation)__0679861750.aspx",
+    "site": "booksource.com",
+    "adapted": true,
+    "note": "Abridged/simplified adaptation"
    }
-  ]
+  ],
+  "lexileSpread": [
+   630,
+   1300
+  ],
+  "agreeing": 6
  },
  {
   "id": 1342,
   "title": "Pride and Prejudice",
-  "lexile": 1100,
-  "sources": [
+  "lexile": 1070,
+  "mentions": [
    {
     "lexile": 1100,
     "url": "https://readinglist.school/book/pride-and-prejudice",
@@ -239,14 +566,47 @@
     "lexile": 1070,
     "url": "https://catalog.carnegiestout.org/GroupedWork/b136eb5d-5be0-78f3-c3a6-0eab9eab0cb6-eng",
     "note": "Carnegie Stout library record, edition-specific value (1070L/1090L/1190L across editions per search summary)"
+   },
+   {
+    "lexile": 1090,
+    "url": "https://catalog.carnegiestout.org/GroupedWork/b136eb5d-5be0-78f3-c3a6-0eab9eab0cb6-eng",
+    "site": "carnegiestout.org",
+    "adapted": false,
+    "note": "Library catalog grouped work; Lexile 1090L, AR 12 / 27 points"
+   },
+   {
+    "lexile": 1030,
+    "url": "https://school.teachingbooks.net/tb.cgi?tid=5519",
+    "site": "teachingbooks.net",
+    "adapted": false,
+    "note": "TeachingBooks, Lexile Level 1030L"
+   },
+   {
+    "lexile": 1060,
+    "url": "https://lightsailed.com/catalog/book/pride-and-prejudice-austen-jane/9781467768412",
+    "site": "lightsailed.com",
+    "adapted": false,
+    "note": "LightSail Classics edition, Lexile 1060; the ISBN in this URL is inferred from the search result"
+   },
+   {
+    "lexile": 700,
+    "url": "https://ac.teachingbooks.net/tb.cgi?tid=94160",
+    "site": "teachingbooks.net",
+    "adapted": true,
+    "note": "Young Readers Edition, Lexile 700L per search summary"
    }
-  ]
+  ],
+  "lexileSpread": [
+   1030,
+   1100
+  ],
+  "agreeing": 6
  },
  {
   "id": 84,
   "title": "Frankenstein",
   "lexile": 1170,
-  "sources": [
+  "mentions": [
    {
     "lexile": 1170,
     "url": "https://wasecalesueur.tdslib.org/Record/5733",
@@ -271,14 +631,61 @@
     "lexile": 630,
     "url": "https://www.readinglist.school/book/frankenstein",
     "note": "Penguin 1818 text edition 630L (ISBN 9780143131847) per summary; URL is a candidate only."
+   },
+   {
+    "lexile": 1170,
+    "url": "https://www.readinglist.school/book/frankenstein",
+    "site": "ReadingList.school",
+    "adapted": false,
+    "note": "Cites MetaMetrics"
+   },
+   {
+    "lexile": 1170,
+    "url": "https://wasecalesueur.tdslib.org/Record/9142",
+    "site": "Library catalog (tdslib)",
+    "adapted": false,
+    "note": "1921 Dent printing"
+   },
+   {
+    "lexile": 1170,
+    "url": "https://bookroo.com/books/frankenstein-mary-shelley",
+    "site": "Bookroo",
+    "adapted": false,
+    "note": "Penguin Classics edition, 1831 text"
+   },
+   {
+    "lexile": 630,
+    "url": "https://danvers.noblenet.org/GroupedWork/e0993b3f-88ae-57bb-16b9-b7b59f9da757-eng/Home",
+    "site": "Danvers library catalog",
+    "adapted": false,
+    "note": "Penguin 1818 text"
+   },
+   {
+    "lexile": 1000,
+    "url": "https://eps.swanlibraries.net/Axis360/0012087782",
+    "site": "Swan Libraries (Axis 360)",
+    "adapted": false,
+    "note": "eBook listing"
+   },
+   {
+    "lexile": 800,
+    "url": "https://bookroo.com/books/penguin-readers-level-5-frankenstein",
+    "site": "Bookroo",
+    "adapted": true,
+    "note": "Penguin Readers adaptation; attribution inferred from summary"
    }
-  ]
+  ],
+  "lexileSpread": [
+   630,
+   1260
+  ],
+  "agreeing": 4
  },
  {
   "id": 215,
   "title": "The Call of the Wild",
   "lexile": 1120,
-  "sources": [
+  "mentions": [
    {
     "lexile": 1120,
     "url": "https://www.readinglist.school/book/the-call-of-the-wild",
@@ -298,14 +705,47 @@
     "lexile": 640,
     "url": "https://cdn.teachingbooks.net/tb.cgi?tid=1144",
     "note": "TeachingBooks listing"
+   },
+   {
+    "lexile": 1120,
+    "url": "https://www.perfectionlearning.com/call-of-the-wild-18567-g.html",
+    "site": "perfectionlearning.com",
+    "adapted": false,
+    "note": "Perfection Learning/Tor edition per summary"
+   },
+   {
+    "lexile": 1120,
+    "url": "https://www.booksource.com/Products/Call-Of-The-Wild--The__0689856741.aspx",
+    "site": "booksource.com",
+    "adapted": false,
+    "note": "Matching Lexile listing with AR 8.0 / 7 points"
+   },
+   {
+    "lexile": 990,
+    "url": "https://bookroo.com/books/the-call-of-the-wild-white-fang-and-other-stories",
+    "site": "bookroo.com",
+    "adapted": false,
+    "note": "Collection with White Fang and other stories, not the novel alone"
+   },
+   {
+    "lexile": 530,
+    "url": "https://bookroo.com/books/call-of-the-wild-scholastic-classics",
+    "site": "bookroo.com",
+    "adapted": false,
+    "note": "Scholastic Classics edition per summary"
    }
-  ]
+  ],
+  "lexileSpread": [
+   530,
+   1120
+  ],
+  "agreeing": 3
  },
  {
   "id": 55,
   "title": "The Wonderful Wizard of Oz",
   "lexile": 1030,
-  "sources": [
+  "mentions": [
    {
     "lexile": 1030,
     "url": "https://www.rif.org/literacy-central/book/wonderful-wizard-oz",
@@ -320,14 +760,54 @@
     "lexile": 1000,
     "url": "https://ffl.kohavt.org/GroupedWork/aeebc51a-9af3-044d-4b22-8fe89ca1fe17-eng/Series",
     "note": "Library series page listing 1000L"
+   },
+   {
+    "lexile": 1030,
+    "url": "https://ac.teachingbooks.net/tb.cgi?tid=7496",
+    "site": "teachingbooks.net",
+    "adapted": false,
+    "note": "TeachingBooks, Lexile Level 1030L, grades 3-8"
+   },
+   {
+    "lexile": 1030,
+    "url": "https://lightsailed.com/catalog/book/the-wonderful-wizard-of-oz-baum-l-frank/9781467768542",
+    "site": "lightsailed.com",
+    "adapted": false,
+    "note": "LightSail listing (Lerner), Lexile 1030L"
+   },
+   {
+    "lexile": 970,
+    "url": "https://www.readingvine.com/the-wonderful-wizard-of-oz-reading-level/",
+    "site": "readingvine.com",
+    "adapted": false,
+    "note": "Third-party reading guide, Lexile 970L"
+   },
+   {
+    "lexile": 760,
+    "url": "https://library.teachingbooks.net/tb.cgi?tid=110952",
+    "site": "teachingbooks.net",
+    "adapted": true,
+    "note": "2017 picture-book edition titled The Wizard of Oz, grades 1-4"
+   },
+   {
+    "lexile": 500,
+    "url": "https://TeachingBooks.net/tb.cgi?tid=21674",
+    "site": "teachingbooks.net",
+    "adapted": true,
+    "note": "The Wizard of Oz: Pop-Up edition, PK-6"
    }
-  ]
+  ],
+  "lexileSpread": [
+   970,
+   1030
+  ],
+  "agreeing": 6
  },
  {
   "id": 236,
   "title": "The Jungle Book",
   "lexile": 1100,
-  "sources": [
+  "mentions": [
    {
     "lexile": 1100,
     "url": "https://www.teachingbooks.net/discover.cgi?id=9496",
@@ -352,14 +832,47 @@
     "lexile": 630,
     "url": "https://wasecalesueur.tdslib.org/Record/27801",
     "note": "Century Co. 1894 edition 630L. Record-level URL is a candidate, not confirmed."
+   },
+   {
+    "lexile": 1100,
+    "url": "https://lernerbooks.com/shop/show/13911",
+    "site": "Lerner",
+    "adapted": false,
+    "note": "1910 illustrated edition"
+   },
+   {
+    "lexile": 1100,
+    "url": "https://ohdbks.overdrive.com/media/1817007",
+    "site": "OverDrive (Ohio Digital Library)",
+    "adapted": false,
+    "note": "Same figure per summary"
+   },
+   {
+    "lexile": 1140,
+    "url": "https://ac.teachingbooks.net/tb.cgi?tid=9496",
+    "site": "TeachingBooks",
+    "adapted": false,
+    "note": "Full text"
+   },
+   {
+    "lexile": 800,
+    "url": "https://rif.org/literacy-central/book/scholastic-junior-classics-jungle-book",
+    "site": "Reading Is Fundamental",
+    "adapted": true,
+    "note": "Scholastic Junior Classics abridged version"
    }
-  ]
+  ],
+  "lexileSpread": [
+   630,
+   1140
+  ],
+  "agreeing": 6
  },
  {
   "id": 45,
   "title": "Anne of Green Gables",
   "lexile": 970,
-  "sources": [
+  "mentions": [
    {
     "lexile": 970,
     "url": "https://wasecalesueur.tdslib.org/Record/11421",
@@ -374,14 +887,75 @@
     "lexile": 560,
     "url": "https://hds.swanlibraries.net/Axis360/0017872776",
     "note": "2011 Union Square & Co. eBook per search summary; mapping to record unverified"
+   },
+   {
+    "lexile": 560,
+    "url": "https://blackgold.org/GroupedWork/63dd370e-7294-f52b-bba4-8f5866b5a518-eng/Series",
+    "site": "blackgold.org",
+    "adapted": false,
+    "note": "Series grouping record, AR 7.3 / 17 pts"
+   },
+   {
+    "lexile": 560,
+    "url": "https://blackgold.org/Hoopla/15345874",
+    "site": "blackgold.org",
+    "adapted": false,
+    "note": "Hoopla eBook per summary"
+   },
+   {
+    "lexile": 640,
+    "url": "https://www.rif.org/literacy-central/book/anne-green-gables",
+    "site": "rif.org",
+    "adapted": false,
+    "note": "Grades 3-7, ages 8-12 per summary"
+   },
+   {
+    "lexile": 970,
+    "url": "https://www.booksource.com/Products/Anne-of-Green-Gables__0486410250.aspx",
+    "site": "booksource.com",
+    "adapted": false,
+    "note": "Dover paperback per summary"
+   },
+   {
+    "lexile": 970,
+    "url": "https://www.booksource.com/Products/Anne-Of-Green-Gables__0451528824.aspx",
+    "site": "booksource.com",
+    "adapted": false,
+    "note": "Signet Classic per summary"
+   },
+   {
+    "lexile": 970,
+    "url": "https://lernerbooks.com/shop/show/14393",
+    "site": "lernerbooks.com",
+    "adapted": false,
+    "note": "Lerner edition per summary"
+   },
+   {
+    "lexile": 500,
+    "url": "https://school.teachingbooks.net/tb.cgi?tid=62571",
+    "site": "teachingbooks.net",
+    "adapted": true,
+    "note": "Graphic novel adaptation"
+   },
+   {
+    "lexile": 630,
+    "url": "https://bookroo.com/books/anne-of-green-gables-classic-starts",
+    "site": "bookroo.com",
+    "adapted": true,
+    "note": "Classic Starts adaptation"
    }
-  ]
+  ],
+  "lexileSpread": [
+   550,
+   970
+  ],
+  "agreeing": 4
  },
  {
   "id": 46,
   "title": "A Christmas Carol",
-  "lexile": 1020,
-  "sources": [
+  "lexile": 990,
+  "mentions": [
    {
     "lexile": 1020,
     "url": "https://bookroo.com/books/a-christmas-carol",
@@ -406,14 +980,40 @@
     "lexile": 500,
     "url": "https://library.teachingbooks.net/tb.cgi?tid=1353",
     "note": "TeachingBooks general title entry 500L"
+   },
+   {
+    "lexile": 1080,
+    "url": "https://lernerbooks.com/shop/show/14118",
+    "site": "lernerbooks.com",
+    "adapted": false,
+    "note": "Lerner edition, Lexile 1080"
+   },
+   {
+    "lexile": 1020,
+    "url": "https://bookroo.com/books/a-christmas-carol-easy-classics",
+    "site": "bookroo.com",
+    "adapted": true,
+    "note": "Easy Classics adapted edition, HL1020L"
+   },
+   {
+    "lexile": 1020,
+    "url": "https://ac.teachingbooks.net/tb.cgi?tid=94167",
+    "site": "teachingbooks.net",
+    "adapted": true,
+    "note": "Young Readers Edition, Lexile 1020L"
    }
-  ]
+  ],
+  "lexileSpread": [
+   500,
+   1080
+  ],
+  "agreeing": 2
  },
  {
   "id": 43,
   "title": "Strange Case of Dr Jekyll and Mr Hyde",
   "lexile": 970,
-  "sources": [
+  "mentions": [
    {
     "lexile": 970,
     "url": "https://libraryweb.overdrive.com/media/1862944",
@@ -433,14 +1033,40 @@
     "lexile": 1040,
     "url": "https://wasecalesueur.tdslib.org/Record/48914",
     "note": "2005 Prestwick House edition 1040L per summary; URL is a candidate only."
+   },
+   {
+    "lexile": 970,
+    "url": "https://boonton.aspendiscovery.org/GroupedWork/c1c219c2-dc8d-389d-16c5-3c4bb644be45-eng/Home",
+    "site": "Boonton Library catalog",
+    "adapted": false,
+    "note": "Edition not stated in results"
+   },
+   {
+    "lexile": 970,
+    "url": "https://eps.swanlibraries.net/Axis360/0014748364",
+    "site": "Swan Libraries (Axis 360)",
+    "adapted": false,
+    "note": "eBook ISBN 9781480484146 per summary; URL attribution inferred"
+   },
+   {
+    "lexile": 610,
+    "url": "https://bookroo.com/books/the-strange-case-of-dr-jekyll-and-mr-hyde-classic-starts",
+    "site": "Bookroo",
+    "adapted": true,
+    "note": "Classic Starts edition"
    }
-  ]
+  ],
+  "lexileSpread": [
+   890,
+   1040
+  ],
+  "agreeing": 4
  },
  {
   "id": 345,
   "title": "Dracula",
   "lexile": 1060,
-  "sources": [
+  "mentions": [
    {
     "lexile": 1060,
     "url": "https://wasecalesueur.tdslib.org/Record/263905",
@@ -460,14 +1086,75 @@
     "lexile": 590,
     "url": "https://www.TeachingBooks.net/tb.cgi?tid=17445",
     "note": "Adapted or simplified version, not the original text"
+   },
+   {
+    "lexile": 1070,
+    "url": "https://catalog.wake.gov/OverDrive/f975c2f5-d142-4ec8-bd5d-8d1ff5bef7c7/Home",
+    "site": "catalog.wake.gov",
+    "adapted": false,
+    "note": "OverDrive record, Lexile 1070L"
+   },
+   {
+    "lexile": 1070,
+    "url": "https://clevnet.overdrive.com/media/1268436",
+    "site": "clevnet.overdrive.com",
+    "adapted": false,
+    "note": "Project Gutenberg-based ebook per summary"
+   },
+   {
+    "lexile": 1020,
+    "url": "https://www.teachingbooks.net/tb.cgi?tid=17445",
+    "site": "teachingbooks.net",
+    "adapted": false,
+    "note": "TeachingBooks Lexile Level 1020L, 153,595 words"
+   },
+   {
+    "lexile": 960,
+    "url": "https://lernerbooks.com/shop/show/13998",
+    "site": "lernerbooks.com",
+    "adapted": false,
+    "note": "Lerner First Avenue Classics edition, abridged per summary"
+   },
+   {
+    "lexile": 990,
+    "url": "https://www.booksource.com/Products/Dracula-(Bantam-Classic)__0553212710.aspx",
+    "site": "booksource.com",
+    "adapted": false,
+    "note": "Bantam Classic, AR 6.6 / 25 pts"
+   },
+   {
+    "lexile": 590,
+    "url": "https://bookroo.com/books/penguin-readers-level-3-dracula",
+    "site": "bookroo.com",
+    "adapted": true,
+    "note": "Penguin Readers Level 3 simplified version"
+   },
+   {
+    "lexile": 520,
+    "url": "https://lightsailed.com/catalog/book/dracula-graphic-novel-bram-stoker/9781602911475",
+    "site": "lightsailed.com",
+    "adapted": true,
+    "note": "Graphic novel adaptation"
+   },
+   {
+    "lexile": 500,
+    "url": "https://library.teachingbooks.net/tb.cgi?tid=17548",
+    "site": "teachingbooks.net",
+    "adapted": true,
+    "note": "Dracula: The Graphic Novel, Lexile 500L per summary"
    }
-  ]
+  ],
+  "lexileSpread": [
+   960,
+   1070
+  ],
+  "agreeing": 6
  },
  {
   "id": 36,
   "title": "The War of the Worlds",
   "lexile": 1170,
-  "sources": [
+  "mentions": [
    {
     "lexile": 1170,
     "url": "https://bookroo.com/books/war-of-the-worlds",
@@ -482,14 +1169,47 @@
     "lexile": 900,
     "url": "https://bookroo.com/books/the-war-of-the-worlds-real-reads",
     "note": "64-page Real Reads retelling, not the original text"
+   },
+   {
+    "lexile": 1170,
+    "url": "https://k12.teachingbooks.net/tb.cgi?tid=7166",
+    "site": "teachingbooks.net",
+    "adapted": false,
+    "note": "TeachingBooks, Lexile Level 1170L, grades 7-12"
+   },
+   {
+    "lexile": 1160,
+    "url": "https://lernerbooks.com/shop/show/13966",
+    "site": "lernerbooks.com",
+    "adapted": false,
+    "note": "Lerner First Avenue Classics edition, Lexile 1160"
+   },
+   {
+    "lexile": 900,
+    "url": "https://tpet.com/by-title/war-of-the-worlds",
+    "site": "tpet.com",
+    "adapted": false,
+    "note": "TPET listing, Lexile 900 for grades 8-12"
+   },
+   {
+    "lexile": 900,
+    "url": "https://bookroo.com/books/war-of-the-worlds",
+    "site": "bookroo.com",
+    "adapted": true,
+    "note": "Bookroo listing shows 900L; search summary suggests a simplified version, so adapted is uncertain"
    }
-  ]
+  ],
+  "lexileSpread": [
+   900,
+   1170
+  ],
+  "agreeing": 3
  },
  {
   "id": 35,
   "title": "The Time Machine",
   "lexile": 1010,
-  "sources": [
+  "mentions": [
    {
     "lexile": 1010,
     "url": "https://wasecalesueur.tdslib.org/Record/59731",
@@ -504,14 +1224,54 @@
     "lexile": 680,
     "url": "https://bookroo.com/books/the-time-machine-classic-starts",
     "note": "Classic Starts adaptation 680L. Simplified text, not the original; excluded from the unabridged value."
+   },
+   {
+    "lexile": 1010,
+    "url": "https://library.teachingbooks.net/tb.cgi?tid=6811",
+    "site": "TeachingBooks",
+    "adapted": false,
+    "note": "ATOS 7.4"
+   },
+   {
+    "lexile": 1010,
+    "url": "https://lernerbooks.com/shop/show/15953",
+    "site": "Lerner",
+    "adapted": false,
+    "note": "Lerner/LightSail unabridged edition"
+   },
+   {
+    "lexile": 1010,
+    "url": "https://wvdeli.overdrive.com/media/785140",
+    "site": "OverDrive (WV Digital Library)",
+    "adapted": false,
+    "note": "Summary also reports a conflicting 620 for same media ID"
+   },
+   {
+    "lexile": 620,
+    "url": "https://www.sdlback.com/content/9781562549442_s.pdf",
+    "site": "Saddleback Educational Publishing",
+    "adapted": true,
+    "note": "Simplified edition, HL620L per summary; attribution inferred"
+   },
+   {
+    "lexile": 680,
+    "url": "https://www.teachingbooks.net/tb.cgi?tid=17435",
+    "site": "TeachingBooks",
+    "adapted": true,
+    "note": "Graphic novel edition"
    }
-  ]
+  ],
+  "lexileSpread": [
+   620,
+   1010
+  ],
+  "agreeing": 3
  },
  {
   "id": 289,
   "title": "The Wind in the Willows",
   "lexile": 1140,
-  "sources": [
+  "mentions": [
    {
     "lexile": 1140,
     "url": "https://library.teachingbooks.net/tb.cgi?tid=10600",
@@ -536,14 +1296,47 @@
     "lexile": 540,
     "url": "https://discovery.roundrocktexas.gov/Record/12716",
     "note": "2012 Usborne and 1994 Puffin editions per search summary; mapping unverified"
+   },
+   {
+    "lexile": 1060,
+    "url": "https://lernerbooks.com/shop/show/14028",
+    "site": "lernerbooks.com",
+    "adapted": false,
+    "note": "Lerner First Avenue Classics edition per summary"
+   },
+   {
+    "lexile": 540,
+    "url": "https://usborne.com/cn/the-wind-in-the-willows-9781474958011",
+    "site": "usborne.com",
+    "adapted": false,
+    "note": "Usborne 2012 edition per summary; catalog record ambiguous"
+   },
+   {
+    "lexile": 480,
+    "url": "https://tpet.com/shop-by-book-title/titles-u-z/the-wind-in-the-willows",
+    "site": "tpet.com",
+    "adapted": false,
+    "note": "Grades 4-7 per summary"
+   },
+   {
+    "lexile": 880,
+    "url": "https://bookroo.com/books/the-wind-in-the-willows",
+    "site": "bookroo.com",
+    "adapted": false,
+    "note": "NC880L per summary; edition not stated"
    }
-  ]
+  ],
+  "lexileSpread": [
+   480,
+   1140
+  ],
+  "agreeing": 2
  },
  {
   "id": 910,
   "title": "White Fang",
-  "lexile": 900,
-  "sources": [
+  "lexile": 1010,
+  "mentions": [
    {
     "lexile": 900,
     "url": "https://wasecalesueur.tdslib.org/Record/6639",
@@ -568,14 +1361,40 @@
     "lexile": 720,
     "url": "https://bookroo.com/books/white-fang-classic-starts",
     "note": "Classic Starts adaptation, likely adapted text"
+   },
+   {
+    "lexile": 890,
+    "url": "https://lightsailed.com/catalog/book/white-fang-jack-london/LC00000000398",
+    "site": "lightsailed.com",
+    "adapted": false,
+    "note": "LightSail listing, Lexile 890"
+   },
+   {
+    "lexile": 680,
+    "url": "https://tpet.com/by-title/white-fang",
+    "site": "tpet.com",
+    "adapted": false,
+    "note": "TPET listing, Lexile 680"
+   },
+   {
+    "lexile": 1010,
+    "url": "https://lightsailed.com/catalog/book/the-call-of-the-wild-white-fang-and-other-stories/9781101495643",
+    "site": "lightsailed.com",
+    "adapted": false,
+    "note": "Combined volume with The Call of the Wild; a collection, not the standalone novel"
    }
-  ]
+  ],
+  "lexileSpread": [
+   680,
+   1010
+  ],
+  "agreeing": 3
  },
  {
   "id": 2701,
   "title": "Moby Dick",
-  "lexile": 1200,
-  "sources": [
+  "lexile": 1150,
+  "mentions": [
    {
     "lexile": 1200,
     "url": "https://catalog.eulesstx.gov/Record/70910",
@@ -595,14 +1414,47 @@
     "lexile": 420,
     "url": "https://TeachingBooks.net/tb.cgi?tid=4616",
     "note": "TeachingBooks Lexile Level 420L; likely a simplified or abridged text, excluded from the unabridged value."
+   },
+   {
+    "lexile": 730,
+    "url": "https://bookroo.com/books/moby-dick",
+    "site": "Bookroo",
+    "adapted": false,
+    "note": "Penguin Classics ISBN 9780142437247 per summary"
+   },
+   {
+    "lexile": 740,
+    "url": "https://ohdbks.overdrive.com/media/1582455",
+    "site": "OverDrive (Ohio Digital Library)",
+    "adapted": false,
+    "note": "eBook; attribution inferred from summary"
+   },
+   {
+    "lexile": 1150,
+    "url": "https://lightsailed.com/catalog/book/moby-dick-or-the-whale-melville-herman/9781467775649",
+    "site": "LightSail",
+    "adapted": false,
+    "note": "Lerner-published version"
+   },
+   {
+    "lexile": 1150,
+    "url": "https://valsec.barnesandnoble.com/w/moby-dick-herman-melville/1141112541",
+    "site": "Barnes & Noble",
+    "adapted": false,
+    "note": "Everyman's Library edition per summary; attribution inferred"
    }
-  ]
+  ],
+  "lexileSpread": [
+   730,
+   1230
+  ],
+  "agreeing": 5
  },
  {
   "id": 14838,
   "title": "The Tale of Peter Rabbit",
   "lexile": 660,
-  "sources": [
+  "mentions": [
    {
     "lexile": 660,
     "url": "https://mlc.tdslib.org/Record/5471",
@@ -612,14 +1464,61 @@
     "lexile": 660,
     "url": "https://bookroo.com/books/the-tale-of-peter-rabbit",
     "note": "Bookroo listing; reading age 3-7"
+   },
+   {
+    "lexile": 660,
+    "url": "https://www.rif.org/literacy-central/book/tale-peter-rabbit",
+    "site": "rif.org",
+    "adapted": false,
+    "note": "Scholastic edition, AD660L per summary"
+   },
+   {
+    "lexile": 660,
+    "url": "https://k12.teachingbooks.net/tb.cgi?tid=6596",
+    "site": "teachingbooks.net",
+    "adapted": false,
+    "note": "School-library listing 660L, ATOS 4.2"
+   },
+   {
+    "lexile": 740,
+    "url": "https://www.booksource.com/Products/Tale-Of-Peter-Rabbit--The__0448435217.aspx",
+    "site": "booksource.com",
+    "adapted": false,
+    "note": "2004 Grosset & Dunlap paperback per summary, AD740L"
+   },
+   {
+    "lexile": 810,
+    "url": "https://discovery.roundrocktexas.gov/OverDrive/c0b5ce8e-1c01-46fd-91b4-7c62f4554c5b",
+    "site": "discovery.roundrocktexas.gov",
+    "adapted": false,
+    "note": "OverDrive/Libby record, Gutenberg-based"
+   },
+   {
+    "lexile": 610,
+    "url": "https://www.childsworld.com/series/342-tales-by-beatrix-potter?l=x",
+    "site": "childsworld.com",
+    "adapted": false,
+    "note": "2024 edition per summary"
+   },
+   {
+    "lexile": 631,
+    "url": "https://bookroo.com/books/peter-rabbits-lift-the-flap-book",
+    "site": "bookroo.com",
+    "adapted": false,
+    "note": "Lift-the-flap board book, different edition not abridgment"
    }
-  ]
+  ],
+  "lexileSpread": [
+   610,
+   810
+  ],
+  "agreeing": 5
  },
  {
   "id": 1400,
   "title": "Great Expectations",
-  "lexile": 1150,
-  "sources": [
+  "lexile": null,
+  "mentions": [
    {
     "lexile": 1150,
     "url": "https://wasecalesueur.tdslib.org/Record/41063",
@@ -639,14 +1538,26 @@
     "lexile": 170,
     "url": "https://bookroo.com/books/great-expectations-9781622507184",
     "note": "Timeless Classics edition, listing ambiguous"
+   },
+   {
+    "lexile": 710,
+    "url": "https://bookroo.com/books/great-expectations-easy-classics",
+    "site": "bookroo.com",
+    "adapted": true,
+    "note": "Easy Classics adapted edition, 710L"
    }
-  ]
+  ],
+  "lexileSpread": [
+   170,
+   1150
+  ],
+  "agreeing": 1
  },
  {
   "id": 1260,
   "title": "Jane Eyre",
-  "lexile": 890,
-  "sources": [
+  "lexile": 840,
+  "mentions": [
    {
     "lexile": 890,
     "url": "https://lightsailed.com/catalog/book/jane-eyre-charlotte-bronte/9780679641186",
@@ -666,14 +1577,47 @@
     "lexile": 960,
     "url": "https://www.lessonplanet.com/teachers/nagoya-university-charlotte-bronte-jane-eyre-1846",
     "note": "960L tied to a Nagoya University digital copy per Lesson Planet."
+   },
+   {
+    "lexile": 890,
+    "url": "https://readinglist.school/book/jane-eyre",
+    "site": "ReadingList.school",
+    "adapted": false,
+    "note": "Cites MetaMetrics"
+   },
+   {
+    "lexile": 840,
+    "url": "https://lernerbooks.com/shop/show/13598",
+    "site": "Lerner",
+    "adapted": false,
+    "note": "First Avenue Classics edition"
+   },
+   {
+    "lexile": 630,
+    "url": "https://bookroo.com/books/jane-eyre-penguin-readers",
+    "site": "Bookroo",
+    "adapted": true,
+    "note": "Penguin Readers adaptation"
+   },
+   {
+    "lexile": 560,
+    "url": "https://usborne.com/in/jane-eyre-9781474947909",
+    "site": "Usborne",
+    "adapted": true,
+    "note": "Usborne English Readers edition"
    }
-  ]
+  ],
+  "lexileSpread": [
+   560,
+   960
+  ],
+  "agreeing": 4
  },
  {
   "id": 33,
   "title": "The Scarlet Letter",
-  "lexile": null,
-  "sources": [
+  "lexile": 1280,
+  "mentions": [
    {
     "lexile": 1420,
     "url": "https://www.readinglist.school/book/the-scarlet-letter",
@@ -695,17 +1639,52 @@
     "note": "Signet Classics edition per search summary; mapping unverified"
    },
    {
-    "lexile": null,
+    "lexile": 1340,
+    "url": "https://www.simonandschuster.com/books/The-Scarlet-Letter/Nathaniel-Hawthorne/Enriched-Classics/9780743487566",
+    "site": "simonandschuster.com",
+    "adapted": false,
+    "note": "Enriched Classics mass market edition"
+   },
+   {
+    "lexile": 1280,
     "url": "https://teachingbooks.net/tb.cgi?tid=5970",
-    "note": "TeachingBooks listing found but no Lexile value shown in search results; not verified"
+    "site": "teachingbooks.net",
+    "adapted": false,
+    "note": "TeachingBooks Lexile 1280L, ATOS 11.7"
+   },
+   {
+    "lexile": 1280,
+    "url": "https://catalog.carnegiestout.org/Record/67045",
+    "site": "catalog.carnegiestout.org",
+    "adapted": false,
+    "note": "Canterbury Classics record per summary; same record also shows 1420 in another field"
+   },
+   {
+    "lexile": 410,
+    "url": "https://bookroo.com/books/the-scarlet-letter",
+    "site": "bookroo.com",
+    "adapted": false,
+    "note": "Signet edition per summary; outlier"
+   },
+   {
+    "lexile": 810,
+    "url": "https://scd.swanlibraries.net/Axis360/0022742219",
+    "site": "swanlibraries.net",
+    "adapted": false,
+    "note": "Ebook edition per summary; mapping not confirmed"
    }
-  ]
+  ],
+  "lexileSpread": [
+   410,
+   1420
+  ],
+  "agreeing": 3
  },
  {
   "id": 829,
   "title": "Gulliver's Travels",
-  "lexile": 1370,
-  "sources": [
+  "lexile": 1330,
+  "mentions": [
    {
     "lexile": 1370,
     "url": "https://catalog.pcpls.org/Record/13407140",
@@ -735,14 +1714,103 @@
     "lexile": 479,
     "url": "https://bookroo.com/books/gullivers-travels-core-classics",
     "note": "Core Classics edition listing about 479L, abridged"
+   },
+   {
+    "lexile": 1370,
+    "url": "https://catalog.lionlibraries.org/Record/.b27160154",
+    "site": "lionlibraries.org",
+    "adapted": false,
+    "note": "Library catalog record, Lexile 1370L"
+   },
+   {
+    "lexile": 1370,
+    "url": "https://florhampark.aspendiscovery.org/Record/570989",
+    "site": "aspendiscovery.org",
+    "adapted": false,
+    "note": "Library catalog record, Lexile 1370L"
+   },
+   {
+    "lexile": 1370,
+    "url": "https://chester.aspendiscovery.org/Record/1515428",
+    "site": "aspendiscovery.org",
+    "adapted": false,
+    "note": "Library catalog record, Lexile 1370L"
+   },
+   {
+    "lexile": 1330,
+    "url": "https://catalog.pcpls.org/Record/6125239",
+    "site": "pcpls.org",
+    "adapted": false,
+    "note": "Signet Classic 1999 edition, Lexile 1330L"
+   },
+   {
+    "lexile": 1300,
+    "url": "https://wasecalesueur.tdslib.org/Record/42797",
+    "site": "tdslib.org",
+    "adapted": false,
+    "note": "Baronet Books 1995 edition, Lexile 1300L"
+   },
+   {
+    "lexile": 1300,
+    "url": "https://lightsailed.com/catalog/book/gulliver-s-travels-jonathan-swift/LC00000000416",
+    "site": "lightsailed.com",
+    "adapted": false,
+    "note": "LightSail Classics listing, Lexile 1300L"
+   },
+   {
+    "lexile": 1240,
+    "url": "https://gvd.swanlibraries.net/Record/a1539908",
+    "site": "swanlibraries.net",
+    "adapted": false,
+    "note": "2016 Puffin edition, NC 1240L"
+   },
+   {
+    "lexile": 1150,
+    "url": "https://eh.catalog.lionlibraries.org/Record/.b26632500",
+    "site": "lionlibraries.org",
+    "adapted": false,
+    "note": "2016 Puffin record, Lexile 1150L (same record also lists 1370L)"
+   },
+   {
+    "lexile": 890,
+    "url": "https://www.townsendpress.com/store/k-12/fiction-and-nonfiction/gullivers-travels",
+    "site": "townsendpress.com",
+    "adapted": true,
+    "note": "Townsend Press school edition; likely a simplified version, adapted is uncertain"
+   },
+   {
+    "lexile": 590,
+    "url": "https://lightsailed.com/catalog/book/gullivers-travels/9780375898198",
+    "site": "lightsailed.com",
+    "adapted": true,
+    "note": "Stepping Stones adaptation by Nick Eliopulos, Lexile 590"
+   },
+   {
+    "lexile": 590,
+    "url": "https://bookroo.com/books/gullivers-travels",
+    "site": "bookroo.com",
+    "adapted": true,
+    "note": "Adapted children's version, 590L"
+   },
+   {
+    "lexile": 1060,
+    "url": "https://lightsailed.com/catalog/book/gullivers-travels-graphic-novel-jonathan-swift/9781602911505",
+    "site": "lightsailed.com",
+    "adapted": true,
+    "note": "Graphic novel edition, Lexile 1060"
    }
-  ]
+  ],
+  "lexileSpread": [
+   1150,
+   1370
+  ],
+  "agreeing": 7
  },
  {
   "id": 73,
   "title": "The Red Badge of Courage",
-  "lexile": 900,
-  "sources": [
+  "lexile": 890,
+  "mentions": [
    {
     "lexile": 900,
     "url": "https://wasecalesueur.tdslib.org/Record/261681",
@@ -757,14 +1825,33 @@
     "lexile": 550,
     "url": "https://school.teachingbooks.net/tb.cgi?tid=5683",
     "note": "TeachingBooks 550L with word count 45,974; appears tied to an adapted version, so not used for the original text."
+   },
+   {
+    "lexile": 890,
+    "url": "https://lernerbooks.com/shop/show/13943",
+    "site": "Lerner",
+    "adapted": false,
+    "note": "Lerner edition"
+   },
+   {
+    "lexile": 370,
+    "url": "https://www.bookwire.com/book/USA/The-Red-Badge-of-Courage-9781893376236-Matern-John-8464476",
+    "site": "Bookwire",
+    "adapted": false,
+    "note": "Different edition; edition type unclear"
    }
-  ]
+  ],
+  "lexileSpread": [
+   370,
+   900
+  ],
+  "agreeing": 2
  },
  {
   "id": 2852,
   "title": "The Hound of the Baskervilles",
   "lexile": 1010,
-  "sources": [
+  "mentions": [
    {
     "lexile": 1010,
     "url": "https://TeachingBooks.net/tb.cgi?tid=3175",
@@ -789,14 +1876,33 @@
     "lexile": 670,
     "url": "https://bookroo.com/books/oxford-bookworms-library-the-hound-of-the-baskervilles-level-4-1400-word-vocabulary-revised",
     "note": "Oxford Bookworms adaptation (simplified, not original text)"
+   },
+   {
+    "lexile": 850,
+    "url": "https://lernerbooks.com/shop/show/13875",
+    "site": "lernerbooks.com",
+    "adapted": false,
+    "note": "Lerner First Avenue Classics edition"
+   },
+   {
+    "lexile": 850,
+    "url": "https://rif.org/literacy-central/book/hound-baskervilles",
+    "site": "rif.org",
+    "adapted": false,
+    "note": "RIF listing per summary"
    }
-  ]
+  ],
+  "lexileSpread": [
+   850,
+   1170
+  ],
+  "agreeing": 2
  },
  {
   "id": 11757,
   "title": "The Velveteen Rabbit",
   "lexile": 1050,
-  "sources": [
+  "mentions": [
    {
     "lexile": 1050,
     "url": "https://www.raz-plus.com/books/classics/classic/?id=3375",
@@ -811,14 +1917,26 @@
     "lexile": 520,
     "url": "https://tsdev-testing-farfaria.teachingstrategies.com/en/the-velveteen-rabbit",
     "note": "FarFaria preview showing 520L with word count 1026, likely an excerpt or adaptation"
+   },
+   {
+    "lexile": 540,
+    "url": "https://kids.getepic.com/book/52902489/the-velveteen-rabbit",
+    "site": "getepic.com",
+    "adapted": false,
+    "note": "Epic kids page, LEXILE 540L for a version of the book; the edition is not specified"
    }
-  ]
+  ],
+  "lexileSpread": [
+   540,
+   1050
+  ],
+  "agreeing": 2
  },
  {
   "id": 768,
   "title": "Wuthering Heights",
-  "lexile": 880,
-  "sources": [
+  "lexile": 870,
+  "mentions": [
    {
     "lexile": 880,
     "url": "https://wasecalesueur.tdslib.org/Record/312787",
@@ -833,14 +1951,40 @@
     "lexile": 870,
     "url": "https://dgs.swanlibraries.net/GroupedWork/fb136e8f-940e-beb9-4cf9-97ce07c97b24/Home",
     "note": "Lerner edition 870L per summary; candidate URL."
+   },
+   {
+    "lexile": 880,
+    "url": "https://library.teachingbooks.net/tb.cgi?tid=7562",
+    "site": "TeachingBooks",
+    "adapted": false,
+    "note": "Original text"
+   },
+   {
+    "lexile": 870,
+    "url": "https://lernerbooks.com/shop/show/13923",
+    "site": "Lerner",
+    "adapted": false,
+    "note": "First Avenue Classics edition"
+   },
+   {
+    "lexile": 610,
+    "url": "https://www.teachingbooks.net/tb.cgi?tid=94158",
+    "site": "TeachingBooks",
+    "adapted": true,
+    "note": "Young Readers Edition (2022)"
    }
-  ]
+  ],
+  "lexileSpread": [
+   870,
+   960
+  ],
+  "agreeing": 4
  },
  {
   "id": 64317,
   "title": "The Great Gatsby",
-  "lexile": 1070,
-  "sources": [
+  "lexile": 1010,
+  "mentions": [
    {
     "lexile": 1070,
     "url": "https://lexile.com/wp-content/uploads/2017/08/The-Great-Gatsby_1185-1385.pdf",
@@ -850,14 +1994,54 @@
     "lexile": 1010,
     "url": "https://mlc.tdslib.org/Record/258695",
     "note": "Library catalog records (HL 1010L) per search summary; mapping unverified"
+   },
+   {
+    "lexile": 1070,
+    "url": "https://www.readinglist.school/book/the-great-gatsby",
+    "site": "readinglist.school",
+    "adapted": false,
+    "note": "Per summary, matches MetaMetrics 1070L"
+   },
+   {
+    "lexile": 1070,
+    "url": "https://wilkinson.marmot.org/Record/.b62306194",
+    "site": "wilkinson.marmot.org",
+    "adapted": false,
+    "note": "Library catalog record, 1070 Lexile"
+   },
+   {
+    "lexile": 1010,
+    "url": "https://TeachingBooks.net/tb.cgi?tid=2831",
+    "site": "teachingbooks.net",
+    "adapted": false,
+    "note": "Lexile Level 1010L"
+   },
+   {
+    "lexile": 1010,
+    "url": "https://gale.com/thorndike/9781432888480/the-great-gatsby",
+    "site": "gale.com",
+    "adapted": false,
+    "note": "Thorndike edition, Lexile 1010L"
+   },
+   {
+    "lexile": 1010,
+    "url": "https://www.rif.org/literacy-central/book/great-gatsby",
+    "site": "rif.org",
+    "adapted": false,
+    "note": "RIF listing per summary"
    }
-  ]
+  ],
+  "lexileSpread": [
+   1010,
+   1070
+  ],
+  "agreeing": 4
  },
  {
   "id": 5200,
   "title": "Metamorphosis",
   "lexile": 1340,
-  "sources": [
+  "mentions": [
    {
     "lexile": 1340,
     "url": "https://www.readingvine.com/books/the-metamorphosis/",
@@ -867,14 +2051,33 @@
     "lexile": 1340,
     "url": "https://eps.swanlibraries.net/Record/a2084209",
     "note": "Library catalog records (Modern Library 2013, Vanguard 1946) list 1340L (per search summary; URL not individually confirmed)"
+   },
+   {
+    "lexile": 1340,
+    "url": "https://catalog.wake.gov/Record/215727",
+    "site": "wake.gov",
+    "adapted": false,
+    "note": "Metamorphosis and Other Stories (Hofmann translation), Lexile 1340L; a collection record"
+   },
+   {
+    "lexile": 1320,
+    "url": "https://aadl.org/catalog/record/1037133",
+    "site": "aadl.org",
+    "adapted": false,
+    "note": "Ann Arbor District Library record, Lexile 1320"
    }
-  ]
+  ],
+  "lexileSpread": [
+   1320,
+   1340
+  ],
+  "agreeing": 4
  },
  {
   "id": 23,
   "title": "Narrative of the Life of Frederick Douglass",
-  "lexile": 1080,
-  "sources": [
+  "lexile": 1040,
+  "mentions": [
    {
     "lexile": 1080,
     "url": "https://readinglist.school/book/narrative-of-the-life-of-frederick-douglass",
@@ -899,7 +2102,61 @@
     "lexile": 1050,
     "url": "https://secure-media.collegeboard.org/digitalServices/pdf/springboard/springboard-text-complexity-mini-lesson-G7.pdf",
     "note": "SpringBoard Grade 7 excerpt Quantitative 1050L; excerpt-level measure, not the full book."
+   },
+   {
+    "lexile": 1080,
+    "url": "https://www.rif.org/literacy-central/book/narrative-life-frederick-douglass-american-slave",
+    "site": "Reading Is Fundamental",
+    "adapted": false,
+    "note": "Dover edition per summary"
+   },
+   {
+    "lexile": 1030,
+    "url": "https://lightsailed.com/catalog/book/narrative-of-the-life-of-frederick-douglass-an-american-slave-frederick-douglass/LC00000000250",
+    "site": "LightSail",
+    "adapted": false,
+    "note": "LightSail Classics edition"
+   },
+   {
+    "lexile": 920,
+    "url": "https://sgd.swanlibraries.net/Axis360/0018450444",
+    "site": "Swan Libraries (Axis 360)",
+    "adapted": false,
+    "note": "eBook listing"
+   },
+   {
+    "lexile": 1040,
+    "url": "https://www.TeachingBooks.net/tb.cgi?tid=4910",
+    "site": "TeachingBooks",
+    "adapted": false,
+    "note": "ATOS 7.9"
+   },
+   {
+    "lexile": 550,
+    "url": "https://www.simonandschuster.net/books/Narrative-of-the-Life-of-Frederick-Douglass/Frederick-Douglass/9781451686036",
+    "site": "Simon & Schuster",
+    "adapted": false,
+    "note": "Enriched Classics edition; outlier; attribution inferred"
+   },
+   {
+    "lexile": 990,
+    "url": "https://library.teachingbooks.net/tb.cgi?tid=2185",
+    "site": "TeachingBooks",
+    "adapted": true,
+    "note": "Escape from Slavery, shortened children's version"
+   },
+   {
+    "lexile": 1070,
+    "url": "https://portal.ct.gov/-/media/SDE/CT-Core-Standards/2014/12/CTSA_9-12_M_Henry_Frederick_Douglass.pdf",
+    "site": "Connecticut State Dept. of Education",
+    "adapted": true,
+    "note": "Excerpt, not full text"
    }
-  ]
+  ],
+  "lexileSpread": [
+   550,
+   1080
+  ],
+  "agreeing": 6
  }
 ]
