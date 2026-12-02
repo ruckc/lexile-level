@@ -1664,7 +1664,9 @@
    560,
    960
   ],
-  "agreeing": 4
+  "agreeing": 4,
+  "verified": null,
+  "verifiedNote": "lexile.com only lists a 56-page adaptation at 430L, not the original; label stays web consensus (840L)."
  },
  {
   "id": 33,
@@ -2250,7 +2252,12 @@
   "lexileSpread": [
    580,
    580
-  ]
+  ],
+  "verified": {
+   "lexile": 580,
+   "source": "lexile.com Find a Book (provided by project owner, 2026-12)",
+   "note": "Hugh Lofting original text; whole book, no chapter breakdown. An 840L listing (various authors) covers only a 2-page excerpt and is ignored."
+  }
  },
  {
   "id": 67098,
@@ -2519,7 +2526,12 @@
   "lexileSpread": [
    1350,
    1350
-  ]
+  ],
+  "verified": {
+   "lexile": 1350,
+   "source": "lexile.com Find a Book (provided by project owner, 2026-12)",
+   "note": "208-page edition (likely a selection of essays); whole book, no per-essay breakdown."
+  }
  },
  {
   "id": 940,
