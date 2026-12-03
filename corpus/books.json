@@ -328,7 +328,7 @@
  {
   "id": 16,
   "title": "Peter Pan",
-  "lexile": 920,
+  "lexile": 890,
   "mentions": [
    {
     "lexile": 920,
@@ -414,12 +414,17 @@
    750,
    980
   ],
-  "agreeing": 9
+  "agreeing": 9,
+  "verified": {
+   "lexile": 890,
+   "source": "lexile.com Find a Book (provided by project owner, 2026-12)",
+   "note": "whole book only"
+  }
  },
  {
   "id": 113,
   "title": "The Secret Garden",
-  "lexile": 970,
+  "lexile": 790,
   "mentions": [
    {
     "lexile": 970,
@@ -476,7 +481,12 @@
    950,
    970
   ],
-  "agreeing": 8
+  "agreeing": 8,
+  "verified": {
+   "lexile": 790,
+   "source": "lexile.com Find a Book (provided by project owner, 2026-12)",
+   "note": "whole book; a different edition listed 24 chapters (530-840L), not used"
+  }
  },
  {
   "id": 271,
@@ -653,7 +663,12 @@
    1030,
    1100
   ],
-  "agreeing": 6
+  "agreeing": 6,
+  "verified": {
+   "lexile": 1070,
+   "source": "lexile.com Find a Book (provided by project owner, 2026-12)",
+   "note": "whole book only"
+  }
  },
  {
   "id": 84,
@@ -737,7 +752,7 @@
  {
   "id": 215,
   "title": "The Call of the Wild",
-  "lexile": 1120,
+  "lexile": 790,
   "mentions": [
    {
     "lexile": 1120,
@@ -792,7 +807,12 @@
    530,
    1120
   ],
-  "agreeing": 3
+  "agreeing": 3,
+  "verified": {
+   "lexile": 790,
+   "source": "lexile.com Find a Book (provided by project owner, 2026-12)",
+   "note": "whole book only; web mentions (990-1120) disagree"
+  }
  },
  {
   "id": 55,
@@ -854,7 +874,12 @@
    970,
    1030
   ],
-  "agreeing": 6
+  "agreeing": 6,
+  "verified": {
+   "lexile": 1030,
+   "source": "lexile.com Find a Book (provided by project owner, 2026-12)",
+   "note": "whole book only"
+  }
  },
  {
   "id": 236,
@@ -2290,7 +2315,21 @@
   "lexileSpread": [
    790,
    790
-  ]
+  ],
+  "chapterLexiles": [
+   630,
+   620,
+   740,
+   810,
+   730,
+   560,
+   670,
+   630,
+   940,
+   680
+  ],
+  "chapterPattern": "^\\s*CHAPTER [IVXLC]+\\b",
+  "chapterSource": "lexile.com Find a Book (provided by project owner, 2026-12)"
  },
  {
   "id": 14872,
@@ -2415,7 +2454,21 @@
   "lexileSpread": [
    830,
    830
-  ]
+  ],
+  "chapterLexiles": [
+   690,
+   680,
+   650,
+   660,
+   710,
+   670,
+   820,
+   890,
+   730,
+   790
+  ],
+  "chapterPattern": "^\\s*CHAPTER [IVXLC]+\\b",
+  "chapterSource": "lexile.com Find a Book (provided by project owner, 2026-12)"
  },
  {
   "id": 2770,
@@ -2479,7 +2532,7 @@
  {
   "id": 205,
   "title": "Walden, or Life in the Woods",
-  "lexile": 1290,
+  "lexile": 1340,
   "mentions": [
    {
     "lexile": 1300,
@@ -2500,7 +2553,12 @@
   "lexileSpread": [
    1290,
    1300
-  ]
+  ],
+  "verified": {
+   "lexile": 1340,
+   "source": "lexile.com Find a Book (provided by project owner, 2026-12)",
+   "note": "whole book only"
+  }
  },
  {
   "id": 18,

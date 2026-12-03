@@ -22,6 +22,7 @@ type Book = {
 	id: number;
 	title: string;
 	lexile: number | null;
+	verified?: { lexile: number; source: string; note?: string } | null;
 	/** Verified per-chapter measures (in order), e.g. from lexile.com lookups. */
 	chapterLexiles?: number[];
 	/** Regex (source) for chapter headings in the Gutenberg text; default matches "CHAPTER I". */
@@ -61,7 +62,8 @@ function splitChapters(raw: string, n: number, pattern = '^CHAPTER [IVXLC\\d]+\\
 	return last.map((st, i) => stripGutenberg(body.slice(body.indexOf('\n', st), last[i + 1] ?? body.length)));
 }
 
-type Row = { group: number; title: string; lexile: number; f: Features; X: number[][] };
+/** w: training weight (verified lexile.com labels count more than web consensus). */
+type Row = { group: number; title: string; lexile: number; f: Features; X: number[][]; w: number; verified: boolean };
 const all = books
 	.filter((b) => existsSync(`corpus/texts/${b.id}.txt`))
 	.flatMap((b) => {
@@ -74,13 +76,14 @@ const all = books
 					group: b.id,
 					title: `${b.title} ch.${i + 1}`,
 					lexile: b.chapterLexiles![i],
+					verified: true,
 					f: extractFeatures(text, freq)
 				}));
 			}
 			console.warn(`! could not split ${b.title} into ${b.chapterLexiles.length} chapters`);
 		}
 		if (b.lexile == null) return [];
-		return [{ group: b.id, title: b.title, lexile: b.lexile, f: extractFeatures(stripGutenberg(raw), freq) }];
+		return [{ group: b.id, title: b.title, lexile: b.lexile, verified: !!b.verified, f: extractFeatures(stripGutenberg(raw), freq) }];
 	});
 
 // Standardize slice features over the whole corpus for numerical conditioning.
@@ -89,8 +92,12 @@ const MU = SLICE_FEATURES.map((k) => allSlices.reduce((s, v) => s + v[k], 0) / a
 const SD = SLICE_FEATURES.map(
 	(k, i) => Math.sqrt(allSlices.reduce((s, v) => s + (v[k] - MU[i]) ** 2, 0) / allSlices.length) || 1
 );
-const rows: Row[] = all.map((r) => ({
+const VERIFIED_WEIGHT = Number(process.env.VERIFIED_WEIGHT ?? 3);
+// VERIFIED_ONLY=1 trains on lexile.com-verified labels only (web mentions may reflect older analyzer versions).
+const VERIFIED_ONLY = process.env.VERIFIED_ONLY === '1';
+const rows: Row[] = all.filter((r) => !VERIFIED_ONLY || r.verified).map((r) => ({
 	...r,
+	w: r.verified ? VERIFIED_WEIGHT : 1,
 	X: r.f.sliceVectors.map((v) => SLICE_FEATURES.map((k, i) => (v[k] - MU[i]) / SD[i]))
 }));
 
@@ -132,7 +139,7 @@ function fit(data: Row[], cols: number[], scale: number, lambda: number): number
 	let beta = [data.reduce((s, r) => s + r.lexile, 0) / data.length, ...cols.map(() => 0)];
 	let mu = 1;
 	const loss = (b: number[]) =>
-		data.reduce((s, r) => s + (evalBook(r, cols, b, scale).theta - r.lexile) ** 2, 0) +
+		data.reduce((s, r) => s + r.w * (evalBook(r, cols, b, scale).theta - r.lexile) ** 2, 0) +
 		lambda * b.slice(1).reduce((s, x) => s + x * x, 0);
 	let cur = loss(beta);
 	for (let it = 0; it < 60; it++) {
@@ -142,8 +149,8 @@ function fit(data: Row[], cols: number[], scale: number, lambda: number): number
 			const { theta, grad } = evalBook(r, cols, beta, scale);
 			const res = r.lexile - theta;
 			for (let i = 0; i < p; i++) {
-				Jtr[i] += grad[i] * res;
-				for (let j = 0; j < p; j++) JtJ[i][j] += grad[i] * grad[j];
+				Jtr[i] += r.w * grad[i] * res;
+				for (let j = 0; j < p; j++) JtJ[i][j] += r.w * grad[i] * grad[j];
 			}
 		}
 		for (let i = 1; i < p; i++) {
@@ -191,7 +198,9 @@ function loo(cols: number[], scale: number, lambda: number) {
 			if (r.group === g) preds[i] = evalBook(r, cols, beta, scale).theta;
 		});
 	}
-	const rmse = Math.sqrt(preds.reduce((s, p, i) => s + (p - rows[i].lexile) ** 2, 0) / rows.length);
+	// Model selection is judged on verified labels only (the ones we trust).
+	const v = rows.map((r, i) => [r, preds[i]] as const).filter(([r]) => r.verified);
+	const rmse = Math.sqrt(v.reduce((s, [r, p]) => s + (p - r.lexile) ** 2, 0) / v.length);
 	return { rmse, preds };
 }
 
@@ -219,6 +228,11 @@ const within30 = best.preds.filter((p, i) => Math.abs(p - rows[i].lexile) <= 30)
 console.log(
 	`features ${best.cols.map((c) => SLICE_FEATURES[c]).join(', ')}  scale ${best.scale}  lambda ${best.lambda}  LOO RMSE ${best.rmse.toFixed(1)}  within ±30: ${within30}/${rows.length}`
 );
+for (const [label, sel] of [['verified', true], ['web consensus', false]] as const) {
+	const idx = rows.map((r, i) => i).filter((i) => rows[i].verified === sel);
+	const e = idx.map((i) => best.preds[i] - rows[i].lexile);
+	console.log(`${label}: n=${idx.length}  LOO RMSE ${Math.sqrt(e.reduce((s, d) => s + d * d, 0) / e.length).toFixed(1)}  within ±30: ${e.filter((d) => Math.abs(d) <= 30).length}`);
+}
 const ins = rows.map((r) => predict(r.f, model) - r.lexile);
 console.log(`in-sample RMSE ${Math.sqrt(ins.reduce((s, d) => s + d * d, 0) / rows.length).toFixed(1)}`);
-writeFileSync('src/lib/lexile/model.json', JSON.stringify(model, null, '\t') + '\n');
+if (!process.env.NO_WRITE) writeFileSync('src/lib/lexile/model.json', JSON.stringify(model, null, '\t') + '\n');
