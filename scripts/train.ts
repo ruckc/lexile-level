@@ -63,7 +63,7 @@ function splitChapters(raw: string, n: number, pattern = '^CHAPTER [IVXLC\\d]+\\
 }
 
 /** w: training weight (verified lexile.com labels count more than web consensus). */
-type Row = { group: number; title: string; lexile: number; f: Features; X: number[][]; w: number; verified: boolean };
+type Row = { group: number; title: string; lexile: number; f: Features; X: number[][]; w: number; verified: boolean; aux?: boolean };
 const all = books
 	.filter((b) => existsSync(`corpus/texts/${b.id}.txt`))
 	.flatMap((b) => {
@@ -86,6 +86,19 @@ const all = books
 		return [{ group: b.id, title: b.title, lexile: b.lexile, verified: !!b.verified, f: extractFeatures(stripGutenberg(raw), freq) }];
 	});
 
+// Auxiliary data: CommonLit CLEAR excerpts with 200L-wide Lexile bands (npm run fetch-clear).
+// Always in training (never held out), down-weighted, with a learned offset for where the band label sits.
+const CLEAR_WEIGHT = Number(process.env.CLEAR_WEIGHT ?? 0);
+if (CLEAR_WEIGHT > 0 && existsSync('corpus/clear.jsonl')) {
+	for (const line of readFileSync('corpus/clear.jsonl', 'utf8').split('\n')) {
+		if (!line.trim()) continue;
+		const c = JSON.parse(line) as { id: string; lexileBand: number; text: string };
+		const f = extractFeatures(c.text, freq);
+		if (f.words < 60) continue;
+		all.push({ group: -1, title: `CLEAR ${c.id}`, lexile: c.lexileBand, verified: false, aux: true, f } as (typeof all)[number]);
+	}
+}
+
 // Standardize slice features over the whole corpus for numerical conditioning.
 const allSlices = all.flatMap((r) => r.f.sliceVectors);
 const MU = SLICE_FEATURES.map((k) => allSlices.reduce((s, v) => s + v[k], 0) / allSlices.length);
@@ -97,7 +110,7 @@ const VERIFIED_WEIGHT = Number(process.env.VERIFIED_WEIGHT ?? 3);
 const VERIFIED_ONLY = process.env.VERIFIED_ONLY === '1';
 const rows: Row[] = all.filter((r) => !VERIFIED_ONLY || r.verified).map((r) => ({
 	...r,
-	w: r.verified ? VERIFIED_WEIGHT : 1,
+	w: (r as { aux?: boolean }).aux ? CLEAR_WEIGHT : r.verified ? VERIFIED_WEIGHT : 1,
 	X: r.f.sliceVectors.map((v) => SLICE_FEATURES.map((k, i) => (v[k] - MU[i]) / SD[i]))
 }));
 
@@ -135,25 +148,31 @@ function evalBook(r: Row, cols: number[], beta: number[], scale: number) {
 }
 
 function fit(data: Row[], cols: number[], scale: number, lambda: number): number[] {
-	const p = cols.length + 1;
-	let beta = [data.reduce((s, r) => s + r.lexile, 0) / data.length, ...cols.map(() => 0)];
+	// Extra trailing parameter: offset applied to auxiliary (CLEAR band) labels only.
+	const hasAux = data.some((r) => r.aux);
+	const p = cols.length + 1 + (hasAux ? 1 : 0);
+	let beta = [data.reduce((s, r) => s + r.lexile, 0) / data.length, ...cols.map(() => 0), ...(hasAux ? [0] : [])];
 	let mu = 1;
+	const predOf = (r: Row, b: number[]) => {
+		const { theta, grad } = evalBook(r, cols, b, scale);
+		return { theta: theta + (r.aux ? b[p - 1] : 0), grad: hasAux ? [...grad, r.aux ? 1 : 0] : grad };
+	};
 	const loss = (b: number[]) =>
-		data.reduce((s, r) => s + r.w * (evalBook(r, cols, b, scale).theta - r.lexile) ** 2, 0) +
-		lambda * b.slice(1).reduce((s, x) => s + x * x, 0);
+		data.reduce((s, r) => s + r.w * (predOf(r, b).theta - r.lexile) ** 2, 0) +
+		lambda * b.slice(1, cols.length + 1).reduce((s, x) => s + x * x, 0);
 	let cur = loss(beta);
 	for (let it = 0; it < 60; it++) {
 		const JtJ = [...Array(p)].map(() => new Array(p).fill(0));
 		const Jtr = new Array(p).fill(0);
 		for (const r of data) {
-			const { theta, grad } = evalBook(r, cols, beta, scale);
+			const { theta, grad } = predOf(r, beta);
 			const res = r.lexile - theta;
 			for (let i = 0; i < p; i++) {
 				Jtr[i] += r.w * grad[i] * res;
 				for (let j = 0; j < p; j++) JtJ[i][j] += r.w * grad[i] * grad[j];
 			}
 		}
-		for (let i = 1; i < p; i++) {
+		for (let i = 1; i <= cols.length; i++) {
 			JtJ[i][i] += lambda;
 			Jtr[i] -= lambda * beta[i];
 		}
@@ -192,7 +211,7 @@ function toModel(cols: number[], beta: number[], scale: number, n: number, rmse:
 /** Leave-one-BOOK-out: a book's chapters never help predict each other. */
 function loo(cols: number[], scale: number, lambda: number) {
 	const preds = new Array<number>(rows.length);
-	for (const g of new Set(rows.map((r) => r.group))) {
+	for (const g of new Set(rows.filter((r) => !r.aux).map((r) => r.group))) {
 		const beta = fit(rows.filter((x) => x.group !== g), cols, scale, lambda);
 		rows.forEach((r, i) => {
 			if (r.group === g) preds[i] = evalBook(r, cols, beta, scale).theta;
@@ -204,35 +223,43 @@ function loo(cols: number[], scale: number, lambda: number) {
 	return { rmse, preds };
 }
 
+// Greedy forward feature selection (up to MAX_FEATURES), judged on verified LOO error.
+const MAX_FEATURES = Number(process.env.MAX_FEATURES ?? 4);
 let best = { rmse: Infinity, cols: [] as number[], scale: 0, lambda: 0, preds: [] as number[] };
-for (let mask = 1; mask < 1 << SLICE_FEATURES.length; mask++) {
-	const cols = SLICE_FEATURES.map((_, i) => i).filter((i) => mask & (1 << i));
-	if (cols.length > 3) continue;
-	for (const scale of [90, 180, 360]) {
-		for (const lambda of [0, 2]) {
+for (let k = 0; k < MAX_FEATURES; k++) {
+	let stepBest = best;
+	for (let c = 0; c < SLICE_FEATURES.length; c++) {
+		if (best.cols.includes(c)) continue;
+		const cols = [...best.cols, c];
+		for (const scale of [90, 180]) {
+			const lambda = 2;
 			const r = loo(cols, scale, lambda);
-			if (r.rmse < best.rmse) best = { ...r, cols, scale, lambda };
+			if (r.rmse < stepBest.rmse) stepBest = { ...r, cols, scale, lambda };
 		}
+		process.stderr.write('.');
 	}
-	process.stderr.write('.');
+	if (stepBest === best) break;
+	best = stepBest;
+	console.log(`+ ${SLICE_FEATURES[best.cols.at(-1)!]} -> verified LOO RMSE ${best.rmse.toFixed(1)}`);
 }
 process.stderr.write('\n');
 
 rows.forEach((r, i) => {
+	if (r.aux) return;
 	const d = best.preds[i] - r.lexile;
 	console.log(`${r.title.padEnd(48)} actual ${String(r.lexile).padStart(4)}  loo ${String(Math.round(best.preds[i])).padStart(4)}  err ${Math.round(d)}`);
 });
 const beta = fit(rows, best.cols, best.scale, best.lambda);
-const model = toModel(best.cols, beta, best.scale, new Set(rows.map((r) => r.group)).size, Math.round(best.rmse));
-const within30 = best.preds.filter((p, i) => Math.abs(p - rows[i].lexile) <= 30).length;
+const model = toModel(best.cols, beta, best.scale, new Set(rows.filter((r) => !r.aux).map((r) => r.group)).size, Math.round(best.rmse));
 console.log(
-	`features ${best.cols.map((c) => SLICE_FEATURES[c]).join(', ')}  scale ${best.scale}  lambda ${best.lambda}  LOO RMSE ${best.rmse.toFixed(1)}  within ±30: ${within30}/${rows.length}`
+	`features ${best.cols.map((c) => SLICE_FEATURES[c]).join(', ')}  scale ${best.scale}  lambda ${best.lambda}  verified LOO RMSE ${best.rmse.toFixed(1)}`
 );
 for (const [label, sel] of [['verified', true], ['web consensus', false]] as const) {
-	const idx = rows.map((r, i) => i).filter((i) => rows[i].verified === sel);
+	const idx = rows.map((r, i) => i).filter((i) => !rows[i].aux && rows[i].verified === sel);
 	const e = idx.map((i) => best.preds[i] - rows[i].lexile);
 	console.log(`${label}: n=${idx.length}  LOO RMSE ${Math.sqrt(e.reduce((s, d) => s + d * d, 0) / e.length).toFixed(1)}  within ±30: ${e.filter((d) => Math.abs(d) <= 30).length}`);
 }
-const ins = rows.map((r) => predict(r.f, model) - r.lexile);
-console.log(`in-sample RMSE ${Math.sqrt(ins.reduce((s, d) => s + d * d, 0) / rows.length).toFixed(1)}`);
+const ins = rows.filter((r) => !r.aux).map((r) => predict(r.f, model) - r.lexile);
+console.log(`in-sample RMSE ${Math.sqrt(ins.reduce((s, d) => s + d * d, 0) / ins.length).toFixed(1)}`);
+if (rows.some((r) => r.aux)) console.log(`CLEAR excerpts: ${rows.filter((r) => r.aux).length}, band offset ${beta.at(-1)!.toFixed(0)}L`);
 if (!process.env.NO_WRITE) writeFileSync('src/lib/lexile/model.json', JSON.stringify(model, null, '\t') + '\n');

@@ -27,6 +27,8 @@ This project:
    long-word share), then takes the text measure as the ability with 75% expected comprehension across slices
    (Rasch model). Coefficients are fitted through that step (Levenberg–Marquardt) and leave-one-out error is reported → `src/lib/lexile/model.json`.
 
+See [docs/research.md](docs/research.md) for related implementations, the MetaMetrics method description, and datasets.
+
 Improving accuracy is mostly about **more labeled books** — PRs adding entries to `corpus/books.json`
 (Gutenberg ID + publicly reported Lexile), especially early-reader and very advanced texts, are welcome.
 

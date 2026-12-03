@@ -10,7 +10,8 @@
 		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
 		"fetch-corpus": "./scripts/fetch-corpus.sh",
 		"wordfreq": "uv run --with wordfreq python scripts/export_wordfreq.py src/lib/lexile/wordfreq.json",
-		"train": "node scripts/train.ts"
+		"train": "node scripts/train.ts",
+		"fetch-clear": "uv run --with pandas --with pyarrow python -I scripts/fetch_clear.py corpus/clear.jsonl"
 	},
 	"devDependencies": {
 		"@sveltejs/adapter-static": "^4.0.1",

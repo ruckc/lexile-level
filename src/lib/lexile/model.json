@@ -1,10 +1,11 @@
 {
-	"intercept": -840.2271141826812,
+	"intercept": -2478.587991461233,
 	"weights": {
-		"logSentenceLength": 530.0297699871037,
-		"longWordShare": 2096.557434543079
+		"logSentenceLength": 555.0960159993101,
+		"typeTokenRatio": 1506.8211903339813,
+		"syllablesPerWord": 660.52840027636
 	},
 	"scale": 90,
 	"trainedOn": 52,
-	"rmse": 90
+	"rmse": 73
 }

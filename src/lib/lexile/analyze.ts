@@ -17,7 +17,13 @@ export const SLICE_FEATURES = [
 	'meanZipf',
 	'rareWordShare',
 	'meanWordLength',
-	'longWordShare'
+	'longWordShare',
+	// Early-reading dimensions (decoding demand and patterning):
+	'syllablesPerWord',
+	'polysyllableShare',
+	'lettersPerSyllable',
+	'typeTokenRatio',
+	'repeatedBigramShare'
 ] as const;
 export type SliceFeature = (typeof SLICE_FEATURES)[number];
 export type SliceVector = Record<SliceFeature, number>;
@@ -73,6 +79,17 @@ export function tokenize(sentence: string): string[] {
 	);
 }
 
+/** Heuristic English syllable count (vowel groups, silent-e and -le handling). */
+export function syllables(word: string): number {
+	const w = word.replace(/'.*$/, '');
+	if (w.length <= 3) return 1;
+	const groups = w
+		.replace(/(?:[^laeiouy]es|[^laeiouy]ed|[^laeiouy]e)$/, '')
+		.replace(/^y/, '')
+		.match(/[aeiouy]{1,2}/g);
+	return Math.max(1, groups ? groups.length : 1);
+}
+
 function zipf(word: string, freq: WordFreq): number {
 	return freq[word] ?? freq[word.replace(/'.*$/, '')] ?? MIN_ZIPF;
 }
@@ -103,12 +120,28 @@ export function extractFeatures(text: string, freq: WordFreq): Features {
 		let r = 0;
 		let chars = 0;
 		let long = 0;
+		let syl = 0;
+		let poly = 0;
 		for (const word of w) {
+			const sy = syllables(word);
+			syl += sy;
+			if (sy >= 3) poly++;
 			const f = zipf(word, freq);
 			z += f;
 			if (f < 3) r++;
 			chars += word.length;
 			if (word.length >= 7) long++;
+		}
+		const bigrams = new Map<string, number>();
+		for (const s of slice) for (let i = 1; i < s.length; i++) {
+			const k = s[i - 1] + ' ' + s[i];
+			bigrams.set(k, (bigrams.get(k) ?? 0) + 1);
+		}
+		let nb = 0;
+		let rep = 0;
+		for (const c of bigrams.values()) {
+			nb += c;
+			if (c > 1) rep += c;
 		}
 		words += w.length;
 		zsum += z;
@@ -118,7 +151,12 @@ export function extractFeatures(text: string, freq: WordFreq): Features {
 			meanZipf: z / w.length,
 			rareWordShare: r / w.length,
 			meanWordLength: chars / w.length,
-			longWordShare: long / w.length
+			longWordShare: long / w.length,
+			syllablesPerWord: syl / w.length,
+			polysyllableShare: poly / w.length,
+			lettersPerSyllable: chars / syl,
+			typeTokenRatio: new Set(w).size / w.length,
+			repeatedBigramShare: nb ? rep / nb : 0
 		};
 	});
 	return {
